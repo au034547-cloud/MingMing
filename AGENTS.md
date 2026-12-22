@@ -1,55 +1,63 @@
-# AGENTS
+# AGENTS — MedAccess
+
+**MedAccess** is an offline MDCAT (Pakistan) preparation app, forked from MingMing (AGPL-3.0).
+
+> Note: Existing code identifiers, custom schemes, storage prefixes, and data-directory names (e.g. `mingming-local://`, `MingMing/local-databases/`, `MM_*`, `mingming` appearance token) reflect the current codebase until explicitly renamed.
 
 ## Project Conventions
-- **Caveman mode always active.** Respond terse, drop filler, fragments OK. User may switch with `/caveman lite|full|ultra` or say "stop caveman" / "normal mode".
-- **Prefer Rust (`src-tauri`) for new features, rewrites, and CPU/IO-heavy operations** when feasible. Renderer JS stays for UI glue; heavy lifting, storage, file work, parsing, crypto → Rust commands via `invoke`.
+- **Audience: users aged 18 and over.** Design copy, features, and flows strictly for adults (18+).
+- **No analytics, ads, or accounts.** No telemetry, tracking, advertising, sign-in, server sync, auth, avatar, or third-party error reporting (Supabase/Firebase/Sentry/etc.).
+- **Keep `LICENSE` and copyright notices intact.** MedAccess is distributed under **AGPL-3.0** (`LICENSE`). Preserve `LICENSE`, all existing copyright notices, and `THIRD_PARTY_NOTICES.md`.
+- **Never invent exam facts or question content.** Do not fabricate MDCAT syllabus details, exam policies, official scoring/dates, question stems, answer keys, or explanations. Use only verified sources or user-supplied content.
 - **Never invent behaviour.** If a legacy mechanism is unclear, reproduce it, don't redesign it.
-- **One concern per commit.** Commit author is always `GulRungKhan <gulrungkhan@mingming.app>` — never your real name.
-- `npm run gate` must pass before a commit lands. Update the graphify map only when needed, not on every commit.
+- **Prefer Rust (`src-tauri`) for new features, rewrites, and CPU/IO-heavy operations** when feasible. Renderer JS stays for UI glue; heavy lifting, storage, file work, parsing, and crypto go in Rust commands via `invoke`.
+- **One concern per commit.** Never `git add -A`; stage only that concern's files.
+- **Commits use your own git config.** Do not override `user.name` or `user.email`.
+- **Run `npm run gate` before every commit.** Report the real gate summary, never "should pass".
+- Never rewrite shared history: no force-push, no amending a pushed commit.
+- Update the graphify map only when needed, not on every commit.
 
 ## Start Here (read in this order)
-- **`ROADMAP.md`** = what's next / what's broken / **what must NOT be "fixed"** (it has a *Known Non-Issues* table of settled judgement calls). Check it before any non-trivial task so decisions don't get re-litigated.
+- **`ROADMAP.md`** = inherited roadmap, known issues, and *Known Non-Issues* table of settled judgement calls. Check it before any non-trivial task so decisions don't get re-litigated.
 - **`docs/ADAPTER_AND_SESSION_MODE_AUDIT.md`** — adapters, platform strings, quiz UI modes, the four key namespaces. Canonical keys (`PLATFORM` / `DB_TYPE` / `ADAPTER_KEY` / `APPEARANCE`) live in `public/assets/platform-keys.js` — import them, never re-type string literals.
-- `docs/QBANK_SESSION_FILTERING_AND_ORDER.md` — how the session builder’s filters produce the matched question set and session order (Rust/JS paths, client-side marked/status, no `ORDER BY`).
+- `docs/QBANK_SESSION_FILTERING_AND_ORDER.md` — how the session builder's filters produce the matched question set and session order (Rust/JS paths, client-side marked/status, no `ORDER BY`).
 - `docs/DATABASE_LIFECYCLE.md` — import / discovery / type-detection / opening regressions.
-- `docs/READER_TYPOGRAPHY_AND_HIGHLIGHTS.md` — reader text size, TOC/AMBOSS/Lexi typography, highlights, page colours, BYO fonts, Preferences layout.
-- `docs/APP_LAUNCH_PERFORMANCE.md` — boot timings, what the boot loader actually waits for, measured boot budget, and the open `vendor.js` split plan.
-
+- `docs/READER_TYPOGRAPHY_AND_HIGHLIGHTS.md` — reader text size, typography, highlights, page colours, BYO fonts, Preferences layout.
+- `docs/APP_LAUNCH_PERFORMANCE.md` — boot timings, what the boot loader actually waits for, measured boot budget, and `vendor.js` split notes.
 - `README.md` is user-facing product guidance, **not** architecture truth.
 - Design specs & plans: `docs/superpowers/specs/` and `docs/superpowers/plans/`.
 
-## Platform & Build Reality (2026-10)
-- **Tauri is the ONLY build target — all platforms** (Windows NSIS, Linux deb/rpm, Android APK/AAB). No exceptions.
+## Platform & Build Reality
+- **Tauri is the ONLY native build target — all platforms** (Windows NSIS, Linux deb/rpm, Android APK/AAB). No exceptions.
 - **AppImage is not built.** Linux ships deb + rpm only; `tauri:build:linux` pins `--bundles deb,rpm`.
 - **Vite dev server (`localhost:5123`) is the primary testing method** — a thin static server over `public/`, not a bundler.
-- **Electron and Capacitor are REMOVED.** Runtime guards for `window.electronAPI` / `window.Capacitor` remain in renderer code as falsy probes — dead but harmless. `dist-electron/` still sits on disk (gitignored).
+- **Electron and Capacitor are REMOVED.** Runtime guards for `window.electronAPI` / `window.Capacitor` remain in renderer code as falsy probes — dead but harmless.
 - **`src-tauri/vendor/wry` is a PATCHED vendored crate** (`[patch.crates-io]` in `Cargo.toml`) — a local webkit2gtk CORS fix required for the custom scheme on Linux. Never delete it; cargo builds resolve `wry` from there.
-- **Android release signing preserved:** `android/release-key.jks` + `android/release-signing.properties` stay on disk (gitignored, never committed) and sign Tauri AAB/APK builds via `src-tauri/gen/android/app/build.gradle.kts`. Upgrades install over older versions with the same key.
-- PWA build (`build:pwa`, gh-pages deploy) remains available.
-- **Native Tauri builds ship no wasm.** `sql.js` and `jszip` are gone (the Anki export is built in Rust now, `src-tauri/src/anki.rs`); `public/sql-wasm/` is deleted. Tauri staging must not copy the web WASM payload.
+- **Android release signing** uses `android/release-key.jks` + `android/release-signing.properties` (gitignored, never committed) via `src-tauri/gen/android/app/build.gradle.kts`.
+- PWA build (`build:pwa`) remains available.
+- **Native Tauri builds ship no wasm.** `sql.js` and `jszip` are gone (Anki export is built in Rust, `src-tauri/src/anki.rs`); `public/sql-wasm/` is deleted. Tauri staging must not copy the web WASM payload.
 - **The web/PWA build does ship WASM** (`public/wasm/`, generated by `npm run build:wasm`): Rust `wasm/mm-web-core` + official `sqlite-wasm`. `dbInvoke` routes to `public/assets/db-worker.js` when `window.__TAURI__` is absent, so `npm run dev` can open content DBs. SQLite storage is `opfs-sahpool` (no COOP/COEP) with an in-memory + IndexedDB fallback for WebKit. See `docs/superpowers/plans/2026-12-03-pwa-ios-wasm-plan.md`.
 
 ## Runtime Topology
-- Source of truth: `public/assets/` modules. `src/` is gone (an empty `src/debug/` dir may remain).
+- Source of truth: `public/assets/` modules.
 - `public/assets/vendor.js` is a **generated facade**, rebuilt from `package.json` deps by `npm run build-vendor` — never edit by hand, it is gitignored. It re-exports the exact aliases app modules import (`{ alias as local } from "./vendor.js"`). Sources: `scripts/vendor-icons.json` (lucide tags) + `scripts/vendor-map.json` (npm export map) + `scripts/vendor-stubs.js` (dead platform stubs). `scripts/build-vendor.cjs` enforces zero unresolved aliases; `tests/electron/vendor-facade.test.cjs` guards parity; `scripts/smoke-vendor.cjs` boots the app headlessly. **Run `npm run build-vendor` after any `package.json` dependency change** (`predev`/`prestart`/`prebuild:pwa` and `prepare-tauri-build.cjs` do it for you).
 - `public/assets/index.js` is the **barrel** — it lazy-imports every feature module via `__vite__mapDeps` + `lazyWithRetry`. Feature modules are separate files, not one blob.
 - `public/local-databases/` is excluded from packaged builds — bundled content is not production source of truth.
 - Tauri entrypoint: `src-tauri/src/lib.rs` (loads staged web assets via `frontendDist`). IPC commands live in `commands.rs` (ZIP import, DB listing, FS access), `db_commands.rs` (content-DB SQL), `user_data.rs` (user-data store), `db_pool.rs` (content-DB connection pool).
-- Renderer filesystem access via `window.__TAURI__` (Tauri) with Web/PWA fallbacks. Bridge: `public/assets/runtime-bridge.js` → `runtime-tauri.js`. There is **no** `runtime-electron.js` any more.
-- `public/assets/bootstrap.js` is a classic (non-module) script loaded first from `index.html` — runtime bridge fallback, PWA globals, service-worker bootstrap. It is **not** inline in `index.html` any more.
-- Vite also serves `GET /local-databases/index.json` (dynamic directory scan) and a transparent GIF for missing images (both via the `serve-precompiled` plugin in `vite.config.js`). There are no publisher-specific dev endpoints.
+- Renderer filesystem access via `window.__TAURI__` (Tauri) with Web/PWA fallbacks. Bridge: `public/assets/runtime-bridge.js` → `runtime-tauri.js`. There is **no** `runtime-electron.js`.
+- `public/assets/bootstrap.js` is a classic (non-module) script loaded first from `index.html` — runtime bridge fallback, PWA globals, service-worker bootstrap. It is **not** inline in `index.html`.
+- Vite serves `GET /local-databases/index.json` (dynamic directory scan) and a transparent GIF for missing images (both via the `serve-precompiled` plugin in `vite.config.js`). There are no publisher-specific dev endpoints.
 - Custom protocol `mingming-local://` registered in `lib.rs`. WebView2 can't use custom schemes in `fetch()` — interceptors rewrite to `http://mingming-local.localhost/`.
 
 ## AI Features (question bank and reader)
-
 - Architecture: `docs/AI_ARCHITECTURE.md`. Prompt contract: `docs/AI_PROMPTS.md`.
 - AI chat is a **tab beside Explanation** in the explanation pane (`qbank.js`). AI Overview stays under the question stem. There is no floating AI chat overlay.
-- **Reader AI chat** is implemented: right-hand split above 680 px, bottom sheet below it, full-screen on mobile. Shared core `ai-chat-session.js`; qbank wrapper in `qbank.js`; reader adapter `reader-ai-chat.js`; shared UI `ai-markdown.js`, `ai-chat-ui.js`, `reader-ai-pane.js`. Reader history is per-article RAM only.
+- **Reader AI chat:** right-hand split above 680 px, bottom sheet below it, full-screen on mobile. Shared core `ai-chat-session.js`; qbank wrapper in `qbank.js`; reader adapter `reader-ai-chat.js`; shared UI `ai-markdown.js`, `ai-chat-ui.js`, `reader-ai-pane.js`. Reader history is per-article RAM only.
 - **Long-article retrieval:** `ai-article-index.js` indexes an article into passages; `outline_article`, `search_article` and `read_passage` reach a part instead of the whole document. Caps live in `LIBRARY_TOOL_LIMITS` (6 calls, 30 000 chars, 20 000 per article) plus 3 tool rounds.
 - **Quote verification:** `ai-quote-highlight.js` marks only quotes matched against source text retrieved in the same session; other quotes become end-of-answer reference lines.
 - **Prompts:** `ai-prompt-registry.js` owns the two editable prompts (`chat.system`, `explanation.style`), the internal mode snippets, the digest prompt and the fixed chat guardrails. Overrides live in `MM_ai_prompts`; defaults stay in code. Never move a prompt literal into a feature module.
 - **Per-bank AI prefs:** `MM_qbank_ai_map` through `qbank-ai-map.js`.
-- **Settings → AI:** model preference plus `Refresh` (ListModels via `geminiClient.listRemoteModels`; discovered models are session-only), independent review, concise explanations (an internal length override), send images, explanation persistence, library grounding. Stored in `MM_ai_settings`.
+- **Settings → AI:** model preference plus `Refresh` (ListModels via `geminiClient.listRemoteModels`; discovered models are session-only), independent review, concise explanations, send images, explanation persistence, library grounding. Stored in `MM_ai_settings`.
 - **AI diagnostics** exist in both surfaces: a collapsible block in the qbank AI tab and in the reader pane, with counts and state only — never a stem, article body or key.
 - **AI explanations:** `ai-explanation-cache.js` (RAM LRU) plus the optional `ai-explanations.jsonl` beside the bank DB, written by `src-tauri/src/ai_cache.rs`. Never IndexedDB. Chat is never persisted.
 - **Library grounding is confined and read-only.** `ai-library-tools.js` may reach only the one user-selected library, through `src-tauri/src/ai_library.rs`: a dedicated `SQLITE_OPEN_READ_ONLY` handle with `query_only=ON`, four fixed commands, and no model-supplied SQL, path, or db id. Never widen this.
@@ -58,13 +66,12 @@
 - The AI disclaimer lives in **Settings → AI**, not in chat.
 
 ## Agent Rules of Engagement
-
-- Delegate in stages: readonly plan -> main agent verifies -> execute -> verify. One agent per concern.
+- Delegate in stages: readonly plan → main agent verifies → execute → verify. One agent per concern.
 - No two concurrent agents may write the same file. Declare file ownership in every task; readonly reviewers may overlap.
 - Implementers do not commit. The main agent reviews the diff, runs the targeted tests, runs `npm run gate`, then commits.
-- One concern per commit. Subject ends with the batch tag and the worker, e.g. `[ai:P4][agent:library-tools]`. Never `git add -A`; stage only that concern's files.
-- Never rewrite shared history: no force-push, no amending a pushed commit.
-- `npm run gate` must pass before a commit lands. Report the gate summary, never "should pass".
+- One concern per commit. Never `git add -A`; stage only that concern's files.
+- Commits use your own git config. Never rewrite shared history (no force-push, no amending pushed commits).
+- `npm run gate` must pass before every commit. Report the gate summary, never "should pass".
 - Prefer unifying existing code over rewriting. Never break a current function.
 - No publisher or company names in new code, comments, prompts or tests. Use generalized terms.
 - Prompts live in `ai-prompt-registry.js`; storage keys in `constants.js`; content-DB calls go through `db-invoke.js`.
@@ -77,29 +84,29 @@
   - `db_query` / `db_exec` / `db_register` / `db_search` / `db_search_questions` / `db_toc_search` take a **struct** param → must be sent as `{ req: { …snake_case } }`.
   - `db_close` takes `db_id`; `db_list` takes none → sent **flat**.
   - Command names are **already** `snake_case` (`dbInvoke("db_query", …)`) — don't camelCase them. Arg *keys* are camelCase in JS (`dbId`) and `dbInvoke` snake_cases them to `db_id` for you.
-- **`serde_json` is built with `preserve_order`** in `src-tauri/Cargo.toml`. That feature is what the 0.13.1 `serde_json` regressions turned on — don't drop it, and don't assume JSON key order is stable.
-- `db_pool.rs` opens content DBs **READ_WRITE | CREATE** (it refuses to open a non-existent file, so it won't create one). It is *not* read-only — `ROADMAP.md` §P2's "read-only" note is the wrong one.
-- Adapter calls always receive **`config` first, never a `dbId`** — `resolveAdapter()` in `settings-config.js` guarantees this. Passing a dbId caused the 0.13.1 regressions.
-- **Search lives in Rust (`db_search`), not in the renderer.** The strategy is picked per database: a shipped FTS `Search` table is matched, a plain `Search` table is searched with `LIKE`, and a library with no `Search` table goes through the FTS index over `Docs`. The renderer must not build its own `MATCH` query — `MATCH` is invalid on a plain table, and that is why two of the three installed libraries were silently returning nothing.
-- **The in-bank search is `db_search_questions`, not `db_search`.** A question bank stores FOUR `Search` rows per question (title, question, explanation, one per answer choice), so `db_search` returns the same question up to four times and its 200-row page covers a fraction of the matches. `db_search_questions` groups the rows by question, reports the true match count, and returns the id of every match. `search` is a capability of **both** adapter families (`platform-keys.js` FAMILY_BY_METHOD) — a library searches documents, a question bank searches questions.
-- **The Anki export is Rust too** (`export_anki`, `src-tauri/src/anki.rs`): rusqlite writes the collection, the `zip` crate packages it.
-- **Linked question sets are one unit** — `parentQId` + `questionType` on `Questions` are load-bearing. Several UWorld/MCC questions are one shared vignette split across rows: item 1 carries the vignette, items 2..N are only "Item N of M" + stem. If *any* member is picked for a session, **all** members come along (even ones a status/marked/difficulty filter excluded), in **item-marker order** — the id order is *not* the item order (3 sets in `uworld-step2-2025` are reversed, one set's parent id has no row in `Questions`). `questionType` 6 = the locked/sequential variant, 2/3/5 = other multi-item variants, 0/1/4 = standalone. Grouping keys on `parentQId` **alone**, and only for groups of ≥2 (MCC exports single-question cases whose `parentQId` equals their own id). Chaos shuffles **units**, never the inside of a set. Read the index through `qbank_question_sets` / `getQuestionSets` (whole bank, unfiltered — the filters must not hide members) and never re-shuffle in a session loader. Details: `docs/QBANK_SESSION_FILTERING_AND_ORDER.md` §8, helpers in `public/assets/question-sets.js`.
+- **`serde_json` is built with `preserve_order`** in `src-tauri/Cargo.toml`. Don't drop it, and don't assume JSON key order is stable.
+- `db_pool.rs` opens content DBs **READ_WRITE | CREATE** (it refuses to open a non-existent file, so it won't create one). It is *not* read-only.
+- Adapter calls always receive **`config` first, never a `dbId`** — `resolveAdapter()` in `settings-config.js` guarantees this. Passing a `dbId` caused prior regressions.
+- **Search lives in Rust (`db_search`), not in the renderer.** The strategy is picked per database: a shipped FTS `Search` table is matched, a plain `Search` table is searched with `LIKE`, and a library with no `Search` table goes through the FTS index over `Docs`. The renderer must not build its own `MATCH` query — `MATCH` is invalid on a plain table.
+- **In-bank search is `db_search_questions`, not `db_search`.** A question bank stores multiple `Search` rows per question (title, question, explanation, answer choices), so `db_search` duplicates matches and truncates coverage. `db_search_questions` groups by question, reports the true match count, and returns every match id. `search` is a capability of **both** adapter families (`platform-keys.js` `FAMILY_BY_METHOD`).
+- **Anki export is Rust** (`export_anki`, `src-tauri/src/anki.rs`): `rusqlite` writes the collection, `zip` packages it.
+- **Linked question sets are one unit** — `parentQId` + `questionType` on `Questions` are load-bearing. Shared vignettes split across rows must travel together (even if a filter excluded some members), in **item-marker order** (id order is not reliable). `questionType` 6 = locked/sequential variant, 2/3/5 = other multi-item variants, 0/1/4 = standalone. Grouping keys on `parentQId` alone for groups of ≥2. Chaos shuffles **units**, never inside a set. Read via `qbank_question_sets` / `getQuestionSets` (unfiltered) and never re-shuffle in a session loader. Details: `docs/QBANK_SESSION_FILTERING_AND_ORDER.md` §8 and `public/assets/question-sets.js`.
 
 ## Capability Model (reader/qbank behaviour)
-- **Behaviour is a capability, never a publisher.** `public/assets/reader-capabilities.js` resolves `READER_CAPABILITY` / `QBANK_CAPABILITY` in three tiers: `manifest.reader.capabilities` (declared — authoritative, even when empty) → schema probe (`config.schema.tables`, e.g. a `Graphics` table) → one legacy alias table keyed by adapter identity / the platform a pre-manifest bank was discovered with. Delete a legacy alias only when no pre-manifest resource remains.
-- **Vocabulary is pinned across the boundary:** the JS tokens and `resource_manifest.rs` `READER_CAPABILITIES` must match (`tests/electron/reader-capabilities.test.cjs` compares them). Adding a capability means both files, plus the docs table in `docs/OPEN_SOURCE_PUBLISHER_TARGETING_AUDIT.md`.
-- **Format mechanics live in `public/assets/article-format-support.js`** (`app-action-links`, heading/bullet normalization, external-graphics gallery, redirector unwrap, `GraphicThumb`). Never re-add an `isUpToDate*`-style or publisher-named reader helper.
+- **Behaviour is a capability, never a publisher.** `public/assets/reader-capabilities.js` resolves `READER_CAPABILITY` / `QBANK_CAPABILITY` in three tiers: `manifest.reader.capabilities` (declared — authoritative, even when empty) → schema probe (`config.schema.tables`, e.g. a `Graphics` table) → one legacy alias table keyed by adapter identity / pre-manifest platform. Delete a legacy alias only when no pre-manifest resource remains.
+- **Vocabulary is pinned across the boundary:** JS tokens and `resource_manifest.rs` `READER_CAPABILITIES` must match (`tests/electron/reader-capabilities.test.cjs` compares them). Adding a capability means updating both files plus the docs table in `docs/OPEN_SOURCE_PUBLISHER_TARGETING_AUDIT.md`.
+- **Format mechanics live in `public/assets/article-format-support.js`** (`app-action-links`, heading/bullet normalization, external-graphics gallery, redirector unwrap, `GraphicThumb`). Never re-add publisher-named reader helpers.
 - **Rich inline blocks (`span[data-type=video|image|link|bonus]`) are recognized by presence in the content** — no capability flag or platform string is consulted.
-- **Optional manifest data:** `reader.assets.{mediaDir,localMediaDir,originalSrcDir}`, `reader.schema`, `reader.markup`, and `appearance` (`mingming`|`nbme`|`amboss`). A resource that declares `appearance` picks its own skin; without it the legacy publisher/platform mapping still applies.
+- **Optional manifest data:** `reader.assets.{mediaDir,localMediaDir,originalSrcDir}`, `reader.schema`, `reader.markup`, and `appearance` (`mingming`|`nbme`|`amboss`).
 - **Name sniffers are legacy-only:** `legacyPlatformFromName` / `legacyDbTypeFromName` (deprecated aliases `platformFromName` / `dbTypeFromName` still exported) must only run for folders with no manifest.
 
 ## Adapter Rules
-- **`QuestionBankAdapter` serves ALL three question-bank keys** (`ADAPTER_KEY.UWORLD`, `.AMBOSS`, `.NBME`). The registry registers three *separate instances* of `QuestionBankAdapter` so one bank's cached column map can never be read for another. Platform is data, not class identity.
-- **`AccessMedicineAdapter` is kept on purpose** — it is the most primitive adapter (no question-bank capability; `getHarrisonsParts` / `getTOCPaginated` / `getTotalChapterCount` / `getChaptersForPart` are called by nothing today). The user chose to retain it for a future implementation pass. **Do not delete it as dead code.** See `docs/ADAPTER_AND_SESSION_MODE_AUDIT.md` §2.7.
-- Adapter-selection order in `settings-config.js` `adapterKeyFor()` is **load-bearing**: Lexi / AccessMedicine are checked *before* the library-type test (otherwise a Lexi library resolves to the generic article reader). Changing the order reintroduces bug `6b06184`.
-- `FlashcardDatabaseAdapter` (FlashcardViewer.js) bypasses the registry on purpose — flashcards are a separate capability, not a content-DB kind. `visualdx` has no adapter because it is not SQLite; `ArticleMode.js` serves it via its own data service.
-- UWorld banks intentionally render with the **NBME-style UI** (`APPEARANCE.NBME`). Do not "fix" this into an `uworld` skin — the skin is named for what the UI looks like, and `platform-keys.js` `appearanceForPlatform()` is the only place that mapping lives.
-- The `platform` default of `uworld` is intentional **for question banks** (PassMedicine/BoardVitals are UWorld-schema). It is invalid for libraries — that is what broke Lexi.
+- **`QuestionBankAdapter` serves ALL three question-bank keys** (`ADAPTER_KEY.UWORLD`, `.AMBOSS`, `.NBME`). The registry registers three *separate instances* so one bank's cached column map can never leak to another. Platform is data, not class identity.
+- **`AccessMedicineAdapter` is kept on purpose.** Do not delete it as dead code. See `docs/ADAPTER_AND_SESSION_MODE_AUDIT.md` §2.7.
+- Adapter-selection order in `settings-config.js` `adapterKeyFor()` is **load-bearing**: Lexi / AccessMedicine are checked *before* the library-type test. Changing the order reintroduces bug `6b06184`.
+- `FlashcardDatabaseAdapter` (`FlashcardViewer.js`) bypasses the registry on purpose — flashcards are a separate capability, not a content-DB kind. `visualdx` has no adapter because it is not SQLite; `ArticleMode.js` serves it via its own data service.
+- `APPEARANCE.NBME` is intentional for UWorld-style banks; `platform-keys.js` `appearanceForPlatform()` is the single mapping.
+- The `platform` default of `uworld` is intentional **for question banks only**. It is invalid for libraries.
 
 ## ES Module Import Rules
 - **Import by export name, not local variable name.** If `export { zo as SessionService }` exists, import as `import { SessionService }`. Left side of `as` = internal; right side = public contract.
@@ -107,24 +114,28 @@
 - Gate: `node scripts/check-exports.cjs` cross-checks every named import against every module's real export surface. Run after touching exports.
 
 ## LocalStorage Keys
-- **New localStorage keys go in `public/assets/constants.js` (`LS_KEYS`) — nowhere else.** Import `LS_KEYS` from there; do not add a key literal in a feature module or a second key file. This is the single vocabulary file.
-- **Keep the stored string unchanged** when moving an existing key into `LS_KEYS` (`mm_update_last_prompt_date` stays `mm_update_last_prompt_date`). Renaming the value loses that user's stored data.
-- A classic script cannot `import` the module. If it needs a key, **convert it to an ES module** (`<script type="module">`) rather than duplicating the literal — see `public/assets/update-checker.js` (fixed v0.14.3) and `docs/UPDATE_CHECKER.md`.
+- **New localStorage keys go in `public/assets/constants.js` (`LS_KEYS`) — nowhere else.** Import `LS_KEYS` from there; do not add a key literal in a feature module or a second key file.
+- **Keep the stored string unchanged** when moving an existing key into `LS_KEYS`. Renaming the value loses user data.
+- A classic script cannot `import` a module. Convert it to an ES module (`<script type="module">`) rather than duplicating a key literal — see `public/assets/update-checker.js`.
 - Keys already declared locally elsewhere are pre-existing debt: migrate them opportunistically, never as a mass rename.
 
 ## Library Table of Contents
-- The TOC of a large library holds hundreds of thousands of rows (uptodate: 197 192). **Never truncate it with a fixed `LIMIT`.** The root is split: the **categories** (a row without a document — `docId` is null or 0; the `leaf` column lies, the amboss and uworld libraries mark their categories as `leaf=1`) are always returned in full, the **articles** are paged with a **keyset cursor** over the id (`id > ?` — an index seek, not an OFFSET scan).
-- A child level is complete — the widest node holds 473 children. The old `LIMIT 200` hid **46 223 entries** across 304 nodes.
-- The TOC name is searched through the FTS index in Rust (`toc_fts` over `TOC(name)`, built on demand by `ensure_fts`) and ranked by bm25. A `LIKE` scan is only the fallback.
+- Large libraries hold hundreds of thousands of TOC rows. **Never truncate with a fixed `LIMIT`.** Root is split: categories (`docId` is null or 0; do not trust `leaf`) are always returned in full; articles are paged with a **keyset cursor** (`id > ?`, index seek, not `OFFSET`).
+- Child levels are returned complete (widest observed node: 473 children).
+- TOC name search uses Rust FTS (`toc_fts` over `TOC(name)`, built on demand by `ensure_fts`), ranked by bm25; `LIKE` is fallback only.
 
 ## Progress Storage Layout
-- Progress is **one row per question**: `<scoped key>_<bankId>__<questionId>`, plus a meta row `<scoped key>_<bankId>` holding the aggregates and the subject/system stats. It used to be one blob per user, so every answer rewrote 393 KB.
-- The separator is `_` (not `/`) **on purpose**: the backup rescope (`ui-components.js` `rescopeUserKey`) cuts at the first `_` after a known prefix, so `<prefix>_<userId>_<bankId>` keeps the bank id when the user id is replaced. `__` separates the bank from the question id.
-- A legacy single-blob row is still read and migrated into the row layout; the blob wins for the bank it covers (it is a full snapshot) but the rows keep what the blob does not have.
-- `settings-config.js` `questionBankProgressService` owns the layout. `helpers.safeLocalStorage.entriesWithPrefix()` is how the rows are enumerated.
+- Progress is **one row per question**: `<scoped key>_<bankId>__<questionId>`, plus a meta row `<scoped key>_<bankId>` holding aggregates and subject/system stats.
+- Separator is `_` (not `/`) **on purpose**: `ui-components.js` `rescopeUserKey` cuts at the first `_` after a known prefix. `__` separates the bank from the question id.
+- Legacy single-blob rows are still read and migrated into row layout (blob wins for the bank it covers, rows keep anything the blob lacks).
+- `settings-config.js` `questionBankProgressService` owns the layout. Enumerate rows with `helpers.safeLocalStorage.entriesWithPrefix()`.
 
-- **App is offline/free except three live network paths: Gemini AI** (user-provided API key, `geminiService.js`), **the startup update check** (`public/assets/update-checker.js` → `Grung-khan/MingMing-releases/releases/latest`; see `docs/UPDATE_CHECKER.md`), **and opt-in online sources** (NCBI, only when the user enables Online sources: only `eutils.ncbi.nlm.nih.gov` through the fixed `ncbi_request` Rust command in `src-tauri/src/ncbi.rs`, no API key or user identity, derived search terms only). Every user is owner. No server sync, auth, analytics, avatar, Supabase/Firebase/Sentry calls — all dead. Do NOT delete the Gemini AI path.
-
+## Network & Vendor Aliases
+- **App is offline-first: no analytics, ads, accounts, sync, auth, or telemetry.**
+- Three inherited network paths exist in the fork:
+  1. **Gemini AI** (optional, user-provided API key, `geminiService.js`) — do not delete without explicit request.
+  2. **Startup update check** (`public/assets/update-checker.js`) — inherited from upstream; review/disable/repoint before shipping MedAccess builds.
+  3. **Opt-in online sources** (NCBI, off by default, Tauri-only, `eutils.ncbi.nlm.nih.gov` via `src-tauri/src/ncbi.rs`, derived search terms only, no API key or identity).
 - **`_` is Device (Capacitor), `s` is React** — vendor aliases; true even though Capacitor is removed.
 - **`at` = `safeLocalStorage` from `helpers.js`** — NOT from `local-storage-service.js`.
 - **`cn` = className merge utility** — defined locally in `ui-components.js` and separately in `index.js`.
@@ -133,33 +144,16 @@
 - **Never delete a whole `const a = …, b = …` statement without listing every declarator.** A deleted sibling declarator left `ReferenceError: Fs is not defined` at runtime while the full gate stayed green.
 - **Removing a binding means removing every *use* of it — search the identifier, not the property key.** Minified destructuring (`aiQuestions: y`) tells you nothing about the hundreds of places `y` is read.
 - **An unbound identifier is not always a loud `ReferenceError`.** In a browser it can resolve to a DOM node or a library global and produce a wrong-value bug far from the edit. Treat "this name should no longer exist here" as an invariant worth asserting.
-- `node --check` only proves a file parses. It cannot prove a name still resolves. **Drive the real app after any bulk deletion** (Playwright MCP sweep across Libraries / Qbanks / Flashcards / Settings) — but note the sweep cannot open a question-bank session (it needs the Tauri DB bridge), so a real session is the only proof there.
+- `node --check` only proves a file parses. It cannot prove a name still resolves. **Drive the real app after any bulk deletion** (Playwright sweep across Libraries / Qbanks / Flashcards / Settings) — note the sweep cannot open a question-bank session (it needs the Tauri DB bridge), so a real session is the only proof there.
 
 ## CSS Sources & Editing
-- **Sidebar/drawer = ONE live component:** `ui-components.js` `AppSidebar` (chrome classes `.mm-app-sidebar`, `.mm-app-sidebar-footer`, nav items `.mm-nav-item`). The old radix `Sheet` `AppSidebar` in `index.js` was **deleted** (2026-09) — do not re-add. `qbank.js` chrome bars (`ReviewItemStatusBar` header / `ReviewBlockTimer`) share `.mm-surface-header`.
-
-- **`mm-ui-legacy.css` is the single home for runtime patch CSS** — section banners inside it: app drawer/about modal, resource tab grid, theme safety nets, drawer nav items + chrome + qbank surface bars.
+- **Sidebar/drawer = ONE live component:** `ui-components.js` `AppSidebar` (chrome classes `.mm-app-sidebar`, `.mm-app-sidebar-footer`, nav items `.mm-nav-item`). Do not re-add the deleted radix `Sheet` `AppSidebar` in `index.js`. `qbank.js` chrome bars (`ReviewItemStatusBar` / `ReviewBlockTimer`) share `.mm-surface-header`.
+- **`mm-ui-legacy.css` is the single home for runtime patch CSS.**
 - **Format app CSS files** with `node scripts/prettify-css.cjs <file.css>...` (postcss AST, token-preserving, verified by token-dump diff). Back up a file that currently parses before formatting it.
 
-## Versioning & Git
+## Versioning
 - `package.json` `"version"` is the single source of truth, synced to Tauri via `scripts/sync-version.cjs` → `Cargo.toml` + `tauri.conf.json` (runs automatically via `version:bump:*` and `tauri:build*`). It does **not** touch `Cargo.lock` — update that yourself.
 - Bump version: `npm run version:bump:patch` / `:minor` / `:major` (no auto-tag).
-- After bumping: update `CHANGELOG.md` (include the Downloads table at the end of the release section), commit `Release vX.Y.Z`, tag `vX.Y.Z` if releasing.
-- `RELEASE.md` has the release checklist (Tauri-only).
-
-## Release Workflow
-- Code repo (public): `Grung-khan/MingMing`. Public distribution repo: `Grung-khan/MingMing-releases` (README documents download + DB schema).
-- Release workflow reads `secrets.ACTIONS_TOKEN` for `GH_TOKEN`; `RELEASE.md` still says `GH_TOKEN` — the workflow file wins. Android: `ANDROID_KEYSTORE_BASE64` + store/key passwords.
-- Build artifacts (Tauri): Windows NSIS + Linux deb/rpm under `src-tauri/target/release/bundle/`; Android APK/AAB via `tauri:android:build*`.
-- `npm run release:public` creates the public GitHub Release via `scripts/create-release.cjs` — sources Windows NSIS, Linux deb/rpm, and the Tauri Android APK from `src-tauri/target/` + `src-tauri/gen/android/`.
-- **Changelog downloads table (required):** every release section in `CHANGELOG.md` must end with a `### Downloads` table so users can pick the right file. Use this format (replace `X.Y.Z`):
-
-  | Platform | File | Download |
-  |---|---|---|
-  | Android | `MingMing-X.Y.Z.apk` | [Download](https://github.com/Grung-khan/MingMing-releases/releases/download/vX.Y.Z/MingMing-X.Y.Z.apk) |
-  | Windows | `MingMing_X.Y.Z_x64-setup.exe` | [Download](https://github.com/Grung-khan/MingMing-releases/releases/download/vX.Y.Z/MingMing_X.Y.Z_x64-setup.exe) |
-  | Linux (deb) | `MingMing_X.Y.Z_amd64.deb` | [Download](https://github.com/Grung-khan/MingMing-releases/releases/download/vX.Y.Z/MingMing_X.Y.Z_amd64.deb) |
-  | Linux (rpm) | `MingMing-X.Y.Z-1.x86_64.rpm` | [Download](https://github.com/Grung-khan/MingMing-releases/releases/download/vX.Y.Z/MingMing-X.Y.Z-1.x86_64.rpm) |
 
 ## Key Commands
 | Command | What it does |
@@ -171,44 +165,51 @@
 | `npm run tauri:build` | Tauri build for host platform |
 | `npm run tauri:build:win` | Windows NSIS (cargo-xwin cross-build), staging minified |
 | `npm run tauri:build:linux` | Linux deb/rpm (host arch) |
-| `npm run tauri:build:linux:arm64` | Linux arm64 deb/rpm (cross-build from amd64; aarch64 sysroot via `ARM64_SYSROOT`, see `scripts/build-linux-arm64.cjs`) |
+| `npm run tauri:build:linux:arm64` | Linux arm64 deb/rpm (cross-build from amd64; `ARM64_SYSROOT` via `scripts/build-linux-arm64.cjs`) |
 | `npm run tauri:android:dev` | Tauri Android dev |
 | `npm run tauri:android:build` / `:build:arm64` / `:debug:arm64` | Tauri Android builds (ABI via `scripts/set-target-abi.cjs`) |
 | `npm run build:wasm` | Build Rust WASM glue + copy `sqlite-wasm` into `public/wasm/` (auto before dev/start/PWA) |
 | `npm run build:pwa` | PWA build → `dist/pwa/` |
-| `npm run deploy:pwa` | PWA build + push to `Grung-khan/MingMing-pwa` gh-pages |
 | `npm run generate-db-index` | Regenerate static `public/local-databases/index.json` |
 | `node scripts/prettify-css.cjs public/**/*.css` | Format/beautify CSS (postcss AST; back up before use; verify via parse + token-dump diff) |
 | `npm run version:bump:patch` / `:minor` / `:major` | Bump version (no git tag) |
 | `npm run test:electron` | Source-level test suite (see Testing) |
-| `npm run gate` | One-shot full pre-commit gate: syntax → check-exports → check-imports → check-mapdeps → tauri-lint → react-types → test:electron |
-| `npm run export-coverage` | Zero-consumer export report across `public/assets` (dead-code hints; verify before deleting — consumers can live outside the module graph) |
+| `npm run gate` | One-shot full pre-commit gate (8 steps — see Testing) |
+| `npm run export-coverage` | Zero-consumer export report across `public/assets` (verify before deleting — consumers can live outside the module graph) |
 
 ## Testing
-- **Primary gate:** `npm run gate` — 7 steps in order: `node --check` every `public/assets/*.js` + root IIFEs → `scripts/check-exports.cjs` → `scripts/check-imports.cjs` → `scripts/check-mapdeps.cjs` (mapDeps catalog/index integrity) → `scripts/tauri-lint.cjs` (custom-scheme fetch + dev-only route tripwires) → `scripts/check-react-types.cjs` (jsx-type/tdz/unref guard) → `npm run test:electron`. One failure = exit 1. `--skip <step>` skips a step.
+- **Primary gate:** `npm run gate` — 8 steps in order:
+  1. `node --check` every `public/assets/*.js` + root `public/*.js`
+  2. `scripts/check-exports.cjs` (named import contract)
+  3. `scripts/check-imports.cjs` (module import validity)
+  4. `scripts/check-barrel-imports.cjs` (leaf symbols stay out of `./index.js`)
+  5. `scripts/check-mapdeps.cjs` (mapDeps catalog/index integrity)
+  6. `scripts/tauri-lint.cjs` (custom-scheme fetch + dev-only route tripwires)
+  7. `scripts/check-react-types.cjs` (jsx-type/tdz/unref guard)
+  8. `npm run test:electron` (`node:test` suite in `tests/electron/`)
+  One failure = exit 1. `--skip <step>` skips a step.
 - Tests: `node --test tests/electron/*.test.cjs` (CommonJS despite `"type": "module"`).
 - Run one: `node --test tests/electron/<name>.test.cjs`. Run all: `npm run test:electron`.
-- **These tests are largely obsolete** — cheap source-grep assertions, several reference superseded architecture (Electron packaging, Capacitor importers). Keep them green when trivial, but they are NOT proof of correctness. Real verification = drive the running app.
-- Some tests grep source anchors by symbol name — update anchors when renaming (pattern: `tests/electron/ai-menu-tooltip-label.test.cjs`, `lab-values-nbme-reference.test.cjs`).
-- **Proxy gotcha:** `http_proxy`/`https_proxy` are set in this environment and break localhost — use `curl --noproxy '*'`.
-- **Adapter behaviour can be exercised headlessly:** adapters are importable in Node if you stub `window`, `__TAURI__.core.invoke` (route `db_query` to a `node:sqlite` `DatabaseSync`), `navigator` and `document`. **Bind params** — a hand-rolled sqlite stub that ignores `params` makes every `WHERE name IN (?)` return nothing, which looks exactly like a broken discipline filter.
+- **Source-level tests are not proof of runtime correctness** — several reference superseded architecture. Keep them green, and drive the running app to verify real behaviour.
+- Some tests grep source anchors by symbol name — update anchors when renaming.
+- **Proxy gotcha:** if `http_proxy`/`https_proxy` are set and break localhost, use `curl --noproxy '*'`.
+- **Headless adapter testing:** adapters are importable in Node if you stub `window`, `__TAURI__.core.invoke` (route `db_query` to a `node:sqlite` `DatabaseSync`), `navigator`, and `document`. Bind SQL params properly — ignoring `params` makes `WHERE name IN (?)` return nothing.
 
 ## Data & Import
 - Local DB root (Tauri): `dirs::data_dir()/MingMing/local-databases/` → `%APPDATA%/MingMing/local-databases` (Windows), `~/.local/share/MingMing/local-databases` (Linux). Fallback `dirs::data_local_dir()`. On Android the external files dir is preferred.
-- `public/local-databases/` excluded from packaged builds — bundled content is not production source of truth.
+- `public/local-databases/` is excluded from packaged builds — bundled content is not production source of truth.
 - ZIP import (Tauri): JS file picker → buffer → Rust `import_database_zip` → safe extraction (sanitizes Windows-illegal chars, skips `__MACOSX`) → validates single top-level folder → promotes to `local-databases/`.
 - Resource types discovered across qbank/library/flashcard/uptodate folders; `scripts/generate-db-index.cjs` writes the static index. The Vite dev server re-scans the folder live via `/local-databases/index.json`.
-- Legacy (frozen, deleted 2026-09): `electron/import-flow.cjs`, Capacitor `MingMingZipImporterPlugin.java`, `better-sqlite3` asar unpacking. `better-sqlite3` is gone from deps; only two offline content-prep scripts (`build-compact-uptodate.cjs`, `uptodate-article-reader.cjs`) referenced it.
 
 ## Tauri (primary platform)
 - `src-tauri/tauri.conf.json` `frontendDist` → `build/staging/tauri-web/` (generated by `scripts/prepare-tauri-build.cjs`).
-- **CRITICAL:** `beforeBuildCommand` runs during BOTH `tauri dev` AND `tauri build`. NEVER delete source files there (a past incident wiped `public/local-databases/` permanently).
+- **CRITICAL:** `beforeBuildCommand` runs during BOTH `tauri dev` AND `tauri build`. NEVER delete source files there.
 - Custom protocol `mingming-local://` in `lib.rs`: percent-decoded paths, CORS OPTIONS preflight, `Content-Length` header.
 - WebView2 limitation: custom URI schemes unusable in `fetch()` — interceptors rewrite to `http://mingming-local.localhost/`.
 - `withGlobalTauri: true` so classic scripts get `window.__TAURI__` without a bundler.
 - DevTools only in dev builds (`devtools` Cargo feature + `tauri-dev.conf.json`). Release binaries contain zero DevTools code.
 - CSP disabled (`null`); desktop app has no web exposure.
-- Staging is minified post-copy (`prepare-tauri-build.cjs` / Terser) — never touches source `public/`. `vendor.js` itself is skipped by the minifier (Terser corrupts the esbuild export interop).
+- Staging is minified post-copy (`prepare-tauri-build.cjs` / Terser) — never touches source `public/`. `vendor.js` itself is skipped by the minifier.
 - Linux WebKitGTK flicker is an upstream dmabuf bug, not app code — confirm with `WEBKIT_DISABLE_DMABUF_RENDERER=1 npm run tauri:dev` (`docs/LINUX_WEBKIT_FLICKER.md`).
 
 ## Output Directories (do not hand-edit)
@@ -220,23 +221,16 @@
 
 ## Logger
 - `public/assets/logger.js` — singleton, exports `loggerService`, `logger`, `loggerModule`.
-- API: `logger.info(msg, data, context)`, `logger.warn`, `logger.error` (Error or plain object), `logger.action(name, data)`, `logger.debug`. The context tag identifies the source (e.g. `"QbankDashboard"`, `"ZIP Import"`).
+- API: `logger.info(msg, data, context)`, `logger.warn`, `logger.error` (Error or plain object), `logger.action(name, data)`, `logger.debug`. Use a source context tag.
 - **Use `logger`, not `console`.** In classic scripts without imports, fall back to `console.log(LOG, …)` with a file-level prefix.
 
 ## OpenCode Config
-- `.opencode/opencode.json` holds the Playwright MCP server; the graphify plugin in `.opencode/plugins/graphify.js` prepends one reminder to the first `bash` tool call of a session.
-- **Playwright MCP** — use for ANY UI/UX verification in the running app: navigate `http://localhost:5123`, screenshot, read console output, probe network. It beats reading `.md` files. Needs `npx playwright install chromium` once (browser not bundled). It cannot exercise Tauri-only paths (`mingming-local://`, native DB open) or open a question-bank session — for those use a real `tauri:dev` run.
-- `.opencode/agents/` holds repo-local subagents (code-reviewer, explore, reality-checker, evidence-collector, …). Additional global skills (caveman, cavecrew, graphify) come from the user config, not this repo.
-- `.opencode/plans/` holds working notes; `.serena/` holds Serena memory files (untracked, local-only).
+- `.opencode/plugins/graphify.js` prepends one reminder to the first `bash` tool call of a session when `graphify-out/graph.json` exists.
+- `.opencode/agents/` holds repo-local subagents.
+- **Playwright MCP** (if configured in your OpenCode config) — use for UI/UX verification against `http://localhost:5123`. Needs `npx playwright install chromium` once. It cannot exercise Tauri-only paths (`mingming-local://`, native DB open) or open a question-bank session — for those use `tauri:dev`.
 
 ## graphify
-
-Knowledge graph lives at `graphify-out/` (god nodes, communities, cross-file edges). The `graphify` CLI is installed globally; `/graphify` invokes the skill first.
-
-Rules:
-- **Use graphify FIRST for codebase questions** — before grep. `graphify query "<question>"`; `graphify path "<A>" "<B>"` for relationships; `graphify explain "<concept>"` for focused lookups. A scoped subgraph beats raw grep.
-- **Update the map only when needed**, not after every commit: `graphify update .` is resource intensive and repeating it on each small commit is wasteful. Run it once before a graphify query on fresh code, or after a large structural change, and let it go stale between sessions otherwise.
-- Dirty `graphify-out/` files are expected (hooks/incremental updates) — not a reason to force an update. The directory is gitignored.
-- God nodes with single-letter names (`o r t e n i`) = minified vendor.js internals — symbol soup, not real abstractions. Trust community grouping and file-level edges instead.
-- The "N file(s) had syntax errors" warning from `graphify update` is expected — they are Kotlin files in the vendored `src-tauri/vendor/wry/` crate, not your code.
-- Read `GRAPH_REPORT.md` only for broad reviews.
+Knowledge graph lives at `graphify-out/` (gitignored).
+- Use `graphify query "<question>"`, `graphify path "<A>" "<B>"`, or `graphify explain "<concept>"` when a fresh graph exists.
+- Update only when needed (`graphify update .` before a graph query on fresh code or after a large structural change), not after every commit.
+- God nodes with single-letter names are minified `vendor.js` internals. Kotlin syntax warnings from `src-tauri/vendor/wry/` are expected.

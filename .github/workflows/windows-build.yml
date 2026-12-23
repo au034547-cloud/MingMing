@@ -1,0 +1,64 @@
+name: Windows build
+
+on:
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Install matching wasm-bindgen-cli
+        run: cargo install wasm-bindgen-cli --vers "^0.2"
+
+      - name: Build browser WASM (exercises wasm-bindgen-cli)
+        run: npm run build:wasm
+
+      - name: Ensure NSIS is available for the Tauri installer
+        shell: pwsh
+        run: |
+          $makensis = Get-Command makensis -ErrorAction SilentlyContinue
+          if (-not $makensis) {
+            $candidates = Get-ChildItem -Path "C:\Program Files (x86)\NSIS", "C:\Program Files\NSIS" -Filter makensis.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($candidates) {
+              $dir = Split-Path -Parent $candidates.FullName
+              echo "PATH=$dir" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+              echo "NSIS found at $dir"
+            } else {
+              throw "NSIS (makensis.exe) was not found on the Windows runner"
+            }
+          }
+          makensis -VERSION
+
+      - name: Build MedAccess Windows NSIS installer
+        run: |
+          node scripts/sync-version.cjs
+          npx tauri build --bundles nsis --target x86_64-pc-windows-msvc
+
+      - name: Upload Windows installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: medaccess-windows-installer
+          path: |
+            src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe
+          if-no-files-found: error

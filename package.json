@@ -25,7 +25,7 @@
     "version:bump:major": "npm version major --no-git-tag-version && node scripts/sync-version.cjs",
     "release": "node scripts/create-release.cjs",
     "release:public": "node scripts/create-release.cjs --public",
-    "deploy:pwa": "npm run build:pwa && npx gh-pages -d dist/pwa -b gh-pages -r https://github.com/Grung-khan/MingMing-pwa.git",
+    "deploy:pwa": "npm run build:pwa && npx gh-pages -d dist/pwa -b gh-pages",
     "tauri:dev": "npx tauri dev --features devtools --config src-tauri/tauri-dev.conf.json",
     "tauri:build": "node scripts/sync-version.cjs && npx tauri build",
     "tauri:build:linux": "node scripts/sync-version.cjs && npx tauri build --bundles deb,rpm",

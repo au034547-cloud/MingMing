@@ -9,8 +9,7 @@ body:
         Thanks for reporting a bug. Every required field below is needed to investigate -
         reports without a version and platform usually cannot be reproduced.
         Questions about installing or using the app belong in the
-        [releases repo](https://github.com/Grung-khan/MingMing-releases) or the
-        [Telegram group](https://t.me/mingming_khan).
+        [releases repo](https://github.com/Grung-khan/MingMing-releases).
 
   - type: checkboxes
     id: checklist
@@ -25,7 +24,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: MingMing version
+      label: MedAccess version
       description: Shown in Settings → About App, or in the release file name / tag.
       placeholder: "0.14.15"
     validations:

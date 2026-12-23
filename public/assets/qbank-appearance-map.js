@@ -34,7 +34,7 @@ const STORAGE_KEY = LS_KEYS.QBANK_APPEARANCE_MAP;
 export const DEFAULT_APPEARANCE = APPEARANCE.MINGMING;
 
 export const APPEARANCE_OPTIONS = [
-    { value: APPEARANCE.MINGMING, label: "MingMing" },
+    { value: APPEARANCE.MINGMING, label: "MedAccess" },
     { value: APPEARANCE.NBME, label: "NBME" },
     { value: APPEARANCE.AMBOSS, label: "AMBOSS" },
 ];

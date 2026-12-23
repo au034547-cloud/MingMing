@@ -12,7 +12,8 @@ const about = ui.slice(start, end);
 
 test('About is a centred identity block with the version below the name', () => {
   assert.match(about, /className: "mm-about2-brand"/);
-  assert.doesNotMatch(about, /mm-about2-icon|icon\.png/, 'no logo image or svg is used');
+  assert.match(about, /className: "mm-about2-icon"/, 'the MedAccess icon is shown');
+  assert.match(about, /src: "\.\/medaccess_plum_final\.png"/, 'About uses the plum icon asset');
   assert.match(about, /className: "mm-about2-version", children: "v" \+ version/);
   assert.match(about, /className: "mm-about2-version-line"/, 'version and platform share a line');
   assert.match(about, /className: "mm-about2-desc"/);
@@ -24,11 +25,14 @@ test('About is labelled About and credits GulRungKhan without a title', () => {
   assert.match(ui, /children: "About App"/);
 });
 
-test('About keeps the core actions and adds releases, issues, telegram and copy', () => {
-  for (const label of ['Website', "What's new", 'Features', 'Source code', 'Open-source licenses', 'License', 'Donate', 'Releases', 'Report an issue', 'Telegram', 'Copy link']) {
+test('About keeps the core actions and adds releases, issues and copy', () => {
+  for (const label of ['Website', "What's new", 'Features', 'Source code', 'Open-source licenses', 'License', 'Releases', 'Report an issue', 'Copy link']) {
     assert.ok(about.includes(`"${label}"`), `missing ${label}`);
   }
-  assert.match(about, /mm-about2-donate-note/);
+  for (const removed of ['Donate', 'Telegram']) {
+    assert.ok(!about.includes(`"${removed}"`), `removed action ${removed} must not return`);
+  }
+  assert.doesNotMatch(about, /mm-about2-donate-note/);
 });
 
 test('diagnostics can be copied', () => {
@@ -92,6 +96,8 @@ test('the dialog traps focus and closes on Escape', () => {
   assert.match(ui, /firstEl\.focus\(\)/);
 });
 
-test('privacy comes before the donate note', () => {
-  assert.ok(about.indexOf('What can leave it?') < about.indexOf('MingMing is free and stays free'));
+test('the removed donate note and Telegram links do not return', () => {
+  assert.doesNotMatch(about, /MingMing is free and stays free/);
+  assert.doesNotMatch(about, /Telegram/);
+  assert.doesNotMatch(about, /Donate/);
 });

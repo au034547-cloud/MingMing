@@ -24,7 +24,7 @@ function isElectronDevice(device) {
     const deviceId = function(dev) {
         return (dev.device_id || "").trim();
     }(device), infoString = getDeviceInfoString(device);
-    return deviceId.startsWith("ELC_") || infoString.includes("electron") || infoString.includes("mingming desktop");
+    return deviceId.startsWith("ELC_") || infoString.includes("electron") || infoString.includes("medaccess desktop");
 }
 
 function extractAndroidModel(ua) {
@@ -60,7 +60,7 @@ function getDeviceDisplayName(device) {
         const name = cleanSpaces(dev.device_name || "");
         return !name || isBrowserUserAgent(name) ? "" : /build\//i.test(name) || /;\s*wv\b/i.test(name) ? extractAndroidModel(name) : name;
     }(device);
-    if (isElectronDevice(device)) return !friendlyName || /^(chrome|edge|firefox|safari) on /i.test(friendlyName) || /mingming desktop/i.test(friendlyName) ? "MingMing Desktop" : `${friendlyName} (Electron)`;
+    if (isElectronDevice(device)) return !friendlyName || /^(chrome|edge|firefox|safari) on /i.test(friendlyName) || /medaccess desktop/i.test(friendlyName) ? "MedAccess Desktop" : `${friendlyName} (Electron)`;
     if (friendlyName) return function(dev) {
         return !isElectronDevice(dev) && getDeviceInfoString(dev).includes("android");
     }(device) ? `${friendlyName} (Android)` : friendlyName;
@@ -76,7 +76,7 @@ function getDeviceDisplayName(device) {
         let browserName = "Browser", osName = "";
         return ua.includes("Edg/") || ua.includes("Edge/") ? browserName = "Edge" : ua.includes("Chrome") ? browserName = "Chrome" : ua.includes("Firefox") ? browserName = "Firefox" : ua.includes("Safari") && !ua.includes("Chrome") && (browserName = "Safari"), 
         ua.includes("Android") ? `${extractAndroidModel(ua) || "Android Device"} (${browserName})` : (ua.includes("Windows") ? osName = "Windows" : ua.includes("Mac OS") || ua.includes("Macintosh") ? osName = "macOS" : ua.includes("iPad") ? osName = "iPad" : ua.includes("iPhone") || ua.includes("iPod") ? osName = "iPhone" : ua.includes("Linux") && (osName = "Linux"), 
-        ua.includes("MingMing") ? "MingMing Desktop" + (osName ? ` (${osName})` : "") : osName ? `${browserName} on ${osName}` : browserName);
+        ua.includes("MedAccess") ? "MedAccess Desktop" + (osName ? ` (${osName})` : "") : osName ? `${browserName} on ${osName}` : browserName);
     }(browserInfo) : "windows" === platform || "macos" === platform || "linux" === platform ? "Desktop Device" : "web" === platform ? "Web Browser" : "Unknown Device";
 }
 

@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the latest release of MingMing receives security fixes. Older builds may
+Only the latest release of MedAccess receives security fixes. Older builds may
 still work, but they are not supported.
 
 ## Reporting a vulnerability
@@ -26,7 +26,7 @@ fix is released, you will be credited if you want to be.
 
 ## Scope
 
-MingMing runs entirely on the user's device. Its only network calls are:
+MedAccess runs entirely on the user's device. Its only network calls are:
 
 - the optional Gemini AI feature (user-supplied API key);
 - the startup GitHub Releases update check;
@@ -52,9 +52,9 @@ change in the reader.
   databases. Redirects are not followed, so a response cannot move a request to
   another host. Caller values only ever become percent-encoded query values.
 - **What is sent.** The search term (capped at 400 characters), or a PMID /
-  PMCID, plus fixed identity parameters: `tool=mingming`, a project contact
-  email (`gulrungkhan@mingming.app`), and the User-Agent
-  `MingMing/<version> (+https://github.com/Grung-khan/MingMing)`.
+  PMCID, plus fixed identity parameters: `tool=MedAccess`, a project contact
+  email (`au034547@gmail.com`), and the User-Agent
+  `MedAccess/<version> (+https://github.com/au034547-cloud/MingMing)`.
 - **No API key in v1.** No NCBI key, account, login or user identity is used.
   NCBI sees the request content, the fixed identity parameters and the
   connecting IP address.

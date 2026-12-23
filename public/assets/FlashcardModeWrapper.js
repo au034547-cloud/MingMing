@@ -103,7 +103,7 @@ const MYDECKS_TAB = {
     type: "mydecks",
     name: "My Decks",
     description: "Your personal flashcard collections",
-    publisher: "MingMing",
+    publisher: "MedAccess",
     icon: a.jsx(o, {
         className: "w-8 h-8"
     }),
@@ -304,7 +304,7 @@ async function oe(e) {
     const t = $().filter(t => (Array.isArray(t.tags) ? t.tags : []).includes(e));
     if (0 === t.length) throw new Error(`No cards found with tag "${e}"`);
     return le(await ne({
-        deckName: `MingMing - ${e}`,
+        deckName: `MedAccess - ${e}`,
         cards: t
     }), `${e.replace(/[^a-zA-Z0-9_\- ]/g, "").trim() || "tag"}.apkg`);
 }
@@ -491,9 +491,9 @@ function DeckBrowseScreen({onDeckClick: onDeckClick, onCardClick: onCardClick, s
                                 const e = $();
                                 if (0 === e.length) throw new Error("No flashcards found to export");
                                 return le(await ne({
-                                    deckName: "MingMing - All Cards",
+                                    deckName: "MedAccess - All Cards",
                                     cards: e
-                                }), "MingMing_All_Cards.apkg");
+                                }), "MedAccess_All_Cards.apkg");
                             }(), "all"),
                             disabled: !!exportingDeck,
                             className: "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors",
@@ -538,7 +538,7 @@ function DeckBrowseScreen({onDeckClick: onDeckClick, onCardClick: onCardClick, s
                                 }), a.jsxs("button", {
                                     onClick: t => {
                                         t.stopPropagation(), runAnkiExport(() => async function(e) {
-                                            const t = $(), s = Q(), r = e.replace("user_", ""), a = s.find(t => t.id === r || t.id === e), n = a?.name || "MingMing Deck", l = s.map(e => e.id), c = t.filter(t => cardBelongsToDeck(t, e, l));
+                                            const t = $(), s = Q(), r = e.replace("user_", ""), a = s.find(t => t.id === r || t.id === e), n = a?.name || "MedAccess Deck", l = s.map(e => e.id), c = t.filter(t => cardBelongsToDeck(t, e, l));
                                             if (0 === c.length) throw new Error("No cards found in this deck");
                                             return le(await ne({
                                                 deckName: n,

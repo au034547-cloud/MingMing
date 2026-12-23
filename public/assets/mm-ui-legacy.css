@@ -58,7 +58,7 @@ img[alt="Settings"] {
 }
 .mm-tab-card:hover {
   transform:translateY(-2px) !important;
-  box-shadow:0 8px 32px rgba(255,154,60,0.12),0 4px 12px rgba(0,0,0,0.12) !important;
+  box-shadow:0 8px 32px rgba(91,42,110,0.12),0 4px 12px rgba(0,0,0,0.12) !important;
   border-color:color-mix(in srgb,var(--accent-primary) 50%,transparent) !important;
 }
 .mm-tab-card:active {
@@ -754,7 +754,7 @@ div:has(.home-card-grid) {
   box-shadow:0 1px 3px rgba(0,0,0,0.08) !important;
 }
 .home-card-grid>div>div:hover {
-  box-shadow:0 8px 32px rgba(255,154,60,0.12),0 2px 8px rgba(0,0,0,0.1) !important;
+  box-shadow:0 8px 32px rgba(91,42,110,0.12),0 2px 8px rgba(0,0,0,0.1) !important;
   border-color:color-mix(in srgb,var(--accent-primary) 50%,transparent) !important;
 }
 @media (max-width:640px) {
@@ -1135,9 +1135,9 @@ body.mm-lexi-active [class*="safe-header"][class*="fixed"][class*="top-0"] {
         --text-primary: #ffffff;
         --text-secondary: #c9d1d9;
         --text-tertiary: #8b949e;
-        --text-accent: #FF9A3C;
-        --accent-primary: #FF9A3C;
-        --accent-primary-hover: #E67E22;
+        --text-accent: #E8C4F0;
+        --accent-primary: #E8C4F0;
+        --accent-primary-hover: #F3DDF8;
         --correct: #3fb950;
         --incorrect: #f85149;
         --content-link: #79b8ff;
@@ -1158,27 +1158,27 @@ body.mm-lexi-active [class*="safe-header"][class*="fixed"][class*="top-0"] {
         --text-primary: #000000;
         --text-secondary: #24292f;
         --text-tertiary: #656d76;
-        --text-accent: #E67E22;
-        --accent-primary: #E67E22;
-        --accent-primary-hover: #D35400;
+        --text-accent: #5B2A6E;
+        --accent-primary: #5B2A6E;
+        --accent-primary-hover: #33123F;
         --correct: #1f883d;
         --incorrect: #cf222e;
         --correct-answer-bg: #E8F3EC;
         --wrong-answer-bg: #F8E9E6;
         --hammer-filter: none;
         --answer-choice-text: var(--text-primary);
-        /* Accent foregrounds. The accent is orange, so accent-backed controls
-           need dark ink: the default white sits at 2.85:1. */
-        --mm-accent-ink: #000000;
+        /* Accent foregrounds. White reads at 10.5:1 on the plum accent. */
+        --mm-accent-ink: #FFFFFF;
         --primary-foreground: #FFFFFF;
         --accent-foreground: #24292F;
       }
       :root[data-theme='dark'] {
-        /* The dark theme's accent is orange too: dark ink reads at 8.9:1,
-           white only 2.1:1. --primary stays the blue from index.css. */
-        --mm-accent-ink: #0D1117;
+        /* The dark theme's lavender accent takes deep plum ink at 10.5:1;
+           white only reads at 1.4:1. --primary stays the blue from index.css. */
+        --mm-accent-ink: #33123F;
         --primary-foreground: #0D1117;
         --accent-foreground: #FFFFFF;
+        --content-bold: #E8C4F0;
       }
       :root[data-theme='surgical-scrub'] {
         color-scheme: dark;
@@ -1777,7 +1777,7 @@ body.mm-lexi-active [class*="safe-header"][class*="fixed"][class*="top-0"] {
 
       /* Both Modern themes reuse the greeting-name title gradient. */
       :is([data-theme='modern'], [data-theme='modern-dark']) header button[aria-label='Home'] > span {
-        background: linear-gradient(135deg, #FFB74D, var(--accent-primary));
+        background: linear-gradient(135deg, var(--accent-primary-hover), var(--accent-primary));
         -webkit-background-clip: text;
         background-clip: text;
         -webkit-text-fill-color: transparent;
@@ -2527,8 +2527,8 @@ body.mm-lexi-active [class*="safe-header"][class*="fixed"][class*="top-0"] {
   gap:10px;
   padding:7px 8px 7px 14px;
   border-radius:999px;
-  border:1px solid color-mix(in srgb, var(--accent-primary, #ff9a3c) 55%, var(--border-color));
-  background:color-mix(in srgb, var(--accent-primary, #ff9a3c) 10%, var(--modal-bg, var(--bg-secondary)));
+  border:1px solid color-mix(in srgb, var(--accent-primary, #5B2A6E) 55%, var(--border-color));
+  background:color-mix(in srgb, var(--accent-primary, #5B2A6E) 10%, var(--modal-bg, var(--bg-secondary)));
   color:var(--text-primary);
   box-shadow:0 10px 28px rgba(0,0,0,.28);
   font-size:13px;
@@ -2547,7 +2547,7 @@ body.mm-lexi-active [class*="safe-header"][class*="fixed"][class*="top-0"] {
   min-width:30px;
   padding:5px 8px;
   border-radius:999px;
-  background:var(--accent-primary, #ff9a3c);
+  background:var(--accent-primary, #5B2A6E);
   color:#fff;
   font-weight:800;
   font-size:15px;
@@ -2671,12 +2671,19 @@ body.mm-lexi-active [class*="safe-header"][class*="fixed"][class*="top-0"] {
    One place decides how quoted/rendered content marks emphasis and links:
    article readers, qbank explanations and the cross-referenced table modal all
    resolve `--content-bold` / `--content-link`, so the three surfaces cannot
-   drift apart again. The bold colour is the MingMing content orange; the link
-   blue flips to a lighter shade on the dark themes so it stays legible. */
+   drift apart again. The bold colour is the plum accent on light themes and
+   lavender on dark themes; the link blue flips to a lighter shade on the dark
+   themes so it stays legible. */
 :root {
-  --content-bold: #a6530d;
+  --content-bold: #5B2A6E;
   --content-link: #1a56db;
   --content-link-hover: #1e40af;
+}
+:root[data-theme='surgical-scrub'],
+:root[data-theme='champion-gold'],
+:root[data-theme='modern-dark'],
+:root[data-theme='khyber'] {
+  --content-bold: #E8C4F0;
 }
 /* ---- Toggle accent colour (replaces blue checked state) ------------------- */
 .peer:checked ~ .peer-checked\:bg-blue-600 {
@@ -2819,7 +2826,7 @@ body.mm-lexi-active [class*="safe-header"][class*="fixed"][class*="top-0"] {
   position: fixed;
   width: 2px;
   border-radius: 1px;
-  background-color: var(--content-bold, #a6530d);
+  background-color: var(--content-bold, #5B2A6E);
   pointer-events: none;
   /* Above the full-screen content portals (9998/9999); anything that still
      covers the caret point hides it (see caretIsCovered). */
@@ -2854,7 +2861,7 @@ body.mm-lexi-active [class*="safe-header"][class*="fixed"][class*="top-0"] {
   font-size: 13px;
 }
 .mm-pwa-update-text { white-space: nowrap; }
-.mm-pwa-update-ver { font-weight: 700; color: var(--accent-primary, #ff9a3c); }
+.mm-pwa-update-ver { font-weight: 700; color: var(--accent-primary, #5B2A6E); }
 .mm-pwa-update-btn,
 .mm-pwa-update-later {
   border: 0;
@@ -2865,7 +2872,7 @@ body.mm-lexi-active [class*="safe-header"][class*="fixed"][class*="top-0"] {
   cursor: pointer;
   white-space: nowrap;
 }
-.mm-pwa-update-btn { background: var(--accent-primary, #ff9a3c); color: #fff; }
+.mm-pwa-update-btn { background: var(--accent-primary, #5B2A6E); color: #fff; }
 .mm-pwa-update-later { background: transparent; color: var(--text-secondary, #94a3b8); }
 @media (max-width: 560px) {
   .mm-pwa-update-banner { flex-wrap: wrap; justify-content: center; }
@@ -4059,6 +4066,8 @@ html .mm-reader-nav-sidebar .mm-reader-nav-badge {
 }
 .mm-about2-close:hover { background: var(--bg-tertiary); color: var(--text-primary); }
 .mm-about2-identity { padding: 22px 16px 0; text-align: center; }
+.mm-about2-icon { width: 72px; height: 72px; margin: 0 auto 12px; }
+.mm-about2-icon img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .mm-about2-brand { font-size: 34px; font-weight: 900; letter-spacing: -0.035em; line-height: 1; }
 .mm-about2-brand span { color: var(--accent-primary); }
 .mm-about2-version-line {
@@ -4111,16 +4120,6 @@ html .mm-reader-nav-sidebar .mm-reader-nav-badge {
   line-height: 1.35;
 }
 .mm-about2-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-primary); flex: none; margin-top: 4px; }
-.mm-about2-donate {
-  grid-column: 1 / -1;
-  background: linear-gradient(135deg, var(--accent-primary), color-mix(in srgb, var(--accent-primary) 70%, #000));
-  border-color: transparent;
-  color: var(--mm-accent-ink);
-}
-.mm-about2-donate small { color: var(--mm-accent-ink); opacity: 0.85; }
-.mm-about2-donate .mm-about2-dot { background: var(--mm-accent-ink); }
-.mm-about2-donate:hover { opacity: 0.92; background: linear-gradient(135deg, var(--accent-primary), color-mix(in srgb, var(--accent-primary) 70%, #000)); }
-.mm-about2-donate-note { grid-column: 1 / -1; font-size: 10px; line-height: 1.4; text-align: center; color: var(--text-secondary); margin: 0 6px; }
 .mm-about2-subhead {
   display: flex;
   align-items: center;
@@ -4162,7 +4161,6 @@ html .mm-reader-nav-sidebar .mm-reader-nav-badge {
   .mm-about2-overlay { padding: 0; }
   .mm-about2-modal { width: 100%; height: 100dvh; max-height: none; border-radius: 0; border: 0; }
   .mm-about2-grid { grid-template-columns: 1fr; }
-  .mm-about2-donate, .mm-about2-donate-note { grid-column: auto; }
 }
 
 /* ---- About: identity, groups, docs ------------------------------- */

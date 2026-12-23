@@ -1129,7 +1129,7 @@ const DisplayNameCard = ({username: t}) => {
                 placeholder: "Enter your name"
             }), e.jsx("button", {
                 onClick: () => {
-                    const e = a.trim() || "Dr. MingMing";
+                    const e = a.trim() || "Dr. MedAccess";
                     try {
                         localStorage.setItem("MM_username", e), localStorage.setItem("mingMingUsername", e); // failure is logged in the catch
                         const t = JSON.parse(localStorage.getItem("MM_user_data") || "{}");
@@ -1245,7 +1245,7 @@ const AppUpdatesCard = () => {
     const [t, a] = r.useState(!1);
     return e.jsx(SettingsCard, {
         title: "App updates",
-        description: "Check whether a newer version of MingMing is available.",
+        description: "Check whether a newer version of MedAccess is available.",
         icon: e.jsx("svg", {
             xmlns: "http://www.w3.org/2000/svg",
             width: "16",
@@ -1772,7 +1772,7 @@ const DefaultSessionScreenSettings = ({bare}) => {
     return e.jsx(SettingsCard, {
         bare,
         title: "Default session screen",
-        description: "Session skin for each bank. Defaults to MingMing.",
+        description: "Session skin for each bank. Defaults to MedAccess.",
         modalTitle: "Default session screen",
         modalSummary: null === resources ? "Reading resources…" : banks.length + " banks",
         badge: null === resources ? null : banks.length + " banks",
@@ -1819,7 +1819,7 @@ const DefaultSessionScreenSettings = ({bare}) => {
                             className: "mm-themed-select rounded-lg px-2 py-1.5 text-xs max-w-[220px]",
                             children: [ e.jsx("option", {
                                 value: DEFAULT_APPEARANCE,
-                                children: "MingMing (default)"
+                                children: "MedAccess (default)"
                             }), APPEARANCE_OPTIONS.filter(option => option.value !== DEFAULT_APPEARANCE).map(option => e.jsx("option", {
                                 value: option.value,
                                 children: option.label
@@ -2545,7 +2545,7 @@ const UserSettingsScreen = O.memo(({gameLogic: t, onLogout: a, username: s, curr
     const sections = [ {
         id: "profile",
         label: "Profile",
-        blurb: "How you appear across MingMing.",
+        blurb: "How you appear across MedAccess.",
         groups: [ {
             items: [ {
                 id: "name",
@@ -2589,11 +2589,11 @@ const UserSettingsScreen = O.memo(({gameLogic: t, onLogout: a, username: s, curr
                 id: "session-screen",
                 title: "Default session screen",
                 keywords: "session screen skin appearance bank",
-                subtitle: "Session skin for each bank. Defaults to MingMing.",
+                subtitle: "Session skin for each bank. Defaults to MedAccess.",
                 node: e.jsx(SettingsNavCard, {
                     icon: e.jsx(SettingsItemIcon, { id: "screen" }),
                     title: "Default session screen",
-                    description: "Session skin for each bank. Defaults to MingMing.",
+                    description: "Session skin for each bank. Defaults to MedAccess.",
                     onClick: () => {
                         setQuery(""), setSubpage({
                             sectionId: "study",

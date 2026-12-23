@@ -16,14 +16,14 @@ test('index.html shows approved branded loading screen before app bundle boots',
 
   assert.match(
     indexSrc,
-    /<img src="\.\/icon\.png"[\s\S]*?alt="MingMing icon"[\s\S]*?object-fit:\s*cover/,
+    /<img src="\.\/icon\.png"[\s\S]*?alt="MedAccess icon"[\s\S]*?object-fit:\s*cover/,
     'boot loader should render public/icon.png full-bleed inside the squircle frame'
   );
 
   assert.match(
     indexSrc,
-    /<span class="mm-boot-wordmark-orange">Ming<\/span><span class="mm-boot-wordmark-dark">Ming<\/span>/,
-    'wordmark should split MingMing into orange and dark halves'
+    /<span class="mm-boot-wordmark-orange">Med<\/span><span class="mm-boot-wordmark-dark">Access<\/span>/,
+    'wordmark should split MedAccess into orange and dark halves'
   );
 
   assert.match(

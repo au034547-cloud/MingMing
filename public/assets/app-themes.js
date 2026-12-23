@@ -30,7 +30,7 @@ const APP_THEMES = [
         isDark: !1,
         family: "Classic",
         description: "The original bright look.",
-        swatch: [ "#f6f8fa", "#ffffff", "#E67E22", "#000000" ]
+        swatch: [ "#f6f8fa", "#ffffff", "#5B2A6E", "#000000" ]
     },
     {
         id: "dark",
@@ -38,7 +38,7 @@ const APP_THEMES = [
         isDark: !0,
         family: "Classic",
         description: "The original dark look.",
-        swatch: [ "#0d1117", "#161b22", "#FF9A3C", "#ffffff" ]
+        swatch: [ "#0d1117", "#161b22", "#E8C4F0", "#ffffff" ]
     },
     {
         id: "surgical-scrub",

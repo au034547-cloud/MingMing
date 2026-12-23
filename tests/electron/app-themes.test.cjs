@@ -227,9 +227,9 @@ test('the atmosphere can be tuned or switched off', () => {
 });
 
 test('the Modern header reuses the greeting gradient, mirrored', () => {
-  const gradient = /linear-gradient\(135deg, var\(--accent-primary\), #FFB74D\)/;
+  const gradient = /linear-gradient\(135deg, var\(--accent-primary\), var\(--accent-primary-hover\)\)/;
   assert.match(homescreen, gradient, 'greeting gradient');
-  assert.match(css, /linear-gradient\(135deg, #FFB74D, var\(--accent-primary\)\)/, 'header gradient');
+  assert.match(css, /linear-gradient\(135deg, var\(--accent-primary-hover\), var\(--accent-primary\)\)/, 'header gradient');
   assert.match(css, /header button\[aria-label='Home'\] > span > span \{\s*-webkit-text-fill-color: transparent;/);
 });
 

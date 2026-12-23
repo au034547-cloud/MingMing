@@ -5375,7 +5375,7 @@ function ReaderSettingsModal({isOpen: isOpen, onClose: onClose, settings: settin
                                         color: "mingming" === appearance ? "var(--mm-accent-ink, var(--primary-foreground, #ffffff))" : activePalette.text,
                                         borderColor: "mingming" === appearance ? "var(--accent-primary, #2563eb)" : activePalette.border
                                     },
-                                    children: "MingMing"
+                                    children: "MedAccess"
                                 }), n.jsx("button", {
                                     onClick: () => onAppearanceChange?.("amboss"),
                                     className: "flex-1 py-1.5 px-2.5 rounded-md text-sm font-medium transition-all border",

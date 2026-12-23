@@ -57,7 +57,7 @@ const homeCards = [ {
 } ];
 
 const HomeScreen = React.memo(({onStartSetup: onStartSetup, onQuickResume: onQuickResume}) => {
-    const displayName = localStorage.getItem("MM_username") || "Dr. MingMing";
+    const displayName = localStorage.getItem("MM_username") || "Dr. MedAccess";
     const handleCardClick = (pageId) => {
         onStartSetup(pageId);
     };

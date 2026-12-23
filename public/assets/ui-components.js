@@ -52,7 +52,7 @@ import { CARD_ROW_PREFIX } from "./flashcardProgressService.js";
 import { isElectron as Kr, getElectronAPI as Yr, isValidUserId as Wr, getProgressScopeId } from "./platform.js";
 
 // ---- Utility stubs (used throughout Ui component) ----
-const AppTopBar = ({setGameMode: e, onToggleSidebar: t, gameMode: n}) => a.jsxs("header", { className: "safe-header fixed top-0 left-0 right-0 bg-[var(--bg-primary)] border-b border-[var(--border-color)]", style: { zIndex: Z_LAYER.header, paddingTop: "env(safe-area-inset-top)" }, children: [ a.jsxs("div", { className: "flex items-center justify-between px-3 h-12", children: [ a.jsx("button", { onClick: t, className: "p-2 -ml-2 rounded-lg hover:bg-[var(--bg-tertiary)] transition-colors", "aria-label": "Menu", children: a.jsx("svg", { width: "22", height: "22", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round", children: a.jsxs(a.Fragment, { children: [ a.jsx("line", { x1: "3", y1: "6", x2: "21", y2: "6" }), a.jsx("line", { x1: "3", y1: "12", x2: "21", y2: "12" }), a.jsx("line", { x1: "3", y1: "18", x2: "21", y2: "18" }) ] }) }) }), a.jsx("button", { onClick: () => e(NAV_MODES.Home), className: "flex items-center gap-0.5 cursor-pointer bg-transparent border-none p-0", "aria-label": "Home", children: a.jsxs("span", { className: "text-3xl font-black tracking-tighter", style: { color: "var(--text-primary)" }, children: [ a.jsx("span", { style: { color: "var(--accent-primary)" }, children: "Ming" }), "Ming" ] }) }), a.jsx("button", { onClick: () => e(n === NAV_MODES.Profile ? NAV_MODES.Home : NAV_MODES.Profile), className: "p-2 rounded-lg hover:bg-[var(--bg-tertiary)] transition-colors", "aria-label": n === NAV_MODES.Profile ? "Home" : "Settings", title: n === NAV_MODES.Profile ? "Home" : "Settings", children: n === NAV_MODES.Profile ? a.jsx(X, { size: 22 }) : a.jsx(SettingsIcon, { size: 22 }) }) ] }) ] });
+const AppTopBar = ({setGameMode: e, onToggleSidebar: t, gameMode: n}) => a.jsxs("header", { className: "safe-header fixed top-0 left-0 right-0 bg-[var(--bg-primary)] border-b border-[var(--border-color)]", style: { zIndex: Z_LAYER.header, paddingTop: "env(safe-area-inset-top)" }, children: [ a.jsxs("div", { className: "flex items-center justify-between px-3 h-12", children: [ a.jsx("button", { onClick: t, className: "p-2 -ml-2 rounded-lg hover:bg-[var(--bg-tertiary)] transition-colors", "aria-label": "Menu", children: a.jsx("svg", { width: "22", height: "22", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round", children: a.jsxs(a.Fragment, { children: [ a.jsx("line", { x1: "3", y1: "6", x2: "21", y2: "6" }), a.jsx("line", { x1: "3", y1: "12", x2: "21", y2: "12" }), a.jsx("line", { x1: "3", y1: "18", x2: "21", y2: "18" }) ] }) }) }), a.jsx("button", { onClick: () => e(NAV_MODES.Home), className: "flex items-center gap-0.5 cursor-pointer bg-transparent border-none p-0", "aria-label": "Home", children: a.jsxs("span", { className: "text-3xl font-black tracking-tighter", style: { color: "var(--text-primary)" }, children: [ a.jsx("span", { style: { color: "var(--accent-primary)" }, children: "Med" }), "Access" ] }) }), a.jsx("button", { onClick: () => e(n === NAV_MODES.Profile ? NAV_MODES.Home : NAV_MODES.Profile), className: "p-2 rounded-lg hover:bg-[var(--bg-tertiary)] transition-colors", "aria-label": n === NAV_MODES.Profile ? "Home" : "Settings", title: n === NAV_MODES.Profile ? "Home" : "Settings", children: n === NAV_MODES.Profile ? a.jsx(X, { size: 22 }) : a.jsx(SettingsIcon, { size: 22 }) }) ] }) ] });
 let goalCompletionCallback = null, profileRefreshCallback = null;
 
 const SessionServiceClass = class e {
@@ -568,7 +568,7 @@ const BACKUP_CATEGORY_GROUPS = {
         }
     }
     async downloadExport(e) {
-        const t = e || `MingMing-${(new Date).toISOString().split("T")[0]}.json`;
+        const t = e || `MedAccess-${(new Date).toISOString().split("T")[0]}.json`;
         try {
             const r = await this.exportAllDataJson();
             const rt = typeof getRuntime === 'function' && getRuntime();
@@ -2139,8 +2139,6 @@ const AboutModal = ({onClose, openExternal}) => {
     const WEBSITE = "https://grung-khan.github.io/MingMing-pwa/";
     const RELEASES = "https://github.com/Grung-khan/MingMing-releases/releases";
     const ISSUES = "https://github.com/Grung-khan/MingMing-releases/issues";
-    const TELEGRAM = "https://t.me/mingming_khan";
-    const DONATE = "https://buymeacoffee.com/mingmingapp";
 
     const platform = (() => {
         const ua = navigator.userAgent || "";
@@ -2151,7 +2149,7 @@ const AboutModal = ({onClose, openExternal}) => {
         return "Web";
     })();
     const shell = typeof window !== "undefined" && window.__TAURI__ ? "Tauri" : "Browser";
-    const diagnostics = [`MingMing v${version}`, `Platform: ${platform} (${shell})`, `User agent: ${navigator.userAgent}`].join("\n");
+    const diagnostics = [`MedAccess v${version}`, `Platform: ${platform} (${shell})`, `User agent: ${navigator.userAgent}`].join("\n");
 
     const flash = message => {
         setNotice(message);
@@ -2271,7 +2269,7 @@ const AboutModal = ({onClose, openExternal}) => {
 
     const featureList = [
         ["Content", "Any qbank, library or flashcard database you import"],
-        ["Sessions", "MingMing, NBME and Amboss styles; study or exam mode"],
+        ["Sessions", "MedAccess, NBME and Amboss styles; study or exam mode"],
         ["Notebook", "Notes with topics, subtopics and tags, readable in the library"],
         ["Reader tools", "Highlights, your own content fonts, page colours, keyboard cursor"],
         ["Appearance", "Four app themes and a customisable highlight palette"],
@@ -2290,19 +2288,15 @@ const AboutModal = ({onClose, openExternal}) => {
             ["Website", "The installable web app", () => openExternal(WEBSITE)],
             ["Copy link", "Copy the web app link", async () => flash((await copy(WEBSITE)) ? "Link copied" : "Copy failed")],
             ["What's new", `Changes in v${semver}`, () => loadDoc("whats-new"), unseen],
-            ["Features", "What MingMing can do", () => setView("features")],
+            ["Features", "What MedAccess can do", () => setView("features")],
             ["Releases", "Every version and download", () => openExternal(RELEASES)]
         ] },
         { title: "Developers", actions: [
-            ["Source code", "github.com/Grung-khan/MingMing", () => openExternal(REPO)],
+            ["Source code", "Source repository on GitHub", () => openExternal(REPO)],
             ["Report an issue", "Bugs and feature requests", () => openExternal(ISSUES)],
             ["Open-source licenses", "Third-party notices", () => loadDoc("licenses")],
             ["License", "AGPL-3.0", () => loadDoc("license")]
         ] },
-        { title: "Community", actions: [
-            ["Telegram", "Join the group", () => openExternal(TELEGRAM)],
-            ["Donate", "Buy Me a Coffee", () => openExternal(DONATE)]
-        ] }
     ];
 
     // Focus trap + Esc, so the dialog behaves like a dialog.
@@ -2365,7 +2359,7 @@ const AboutModal = ({onClose, openExternal}) => {
             docMeta,
             a.jsxs("div", { className: "mm-about2-license-summary", children: [
                 a.jsx("h4", { children: "AGPL-3.0 in plain words" }),
-                a.jsx("p", { children: "MingMing is free software: you can use, study, share and modify it." }),
+                a.jsx("p", { children: "MedAccess is free software: you can use, study, share and modify it." }),
                 a.jsx("p", { children: "If you distribute it or a modified version, you must share the source under the same license." }),
                 a.jsx("p", { children: "It comes with no warranty." }),
                 a.jsx("button", { type: "button", className: "mm-about2-mini-btn", onClick: () => setLicenseOpen(open => !open), children: licenseOpen ? "Hide full text" : "Read full text" })
@@ -2390,7 +2384,8 @@ const AboutModal = ({onClose, openExternal}) => {
             children: "×"
         }),
         a.jsxs("div", { className: "mm-about2-identity", children: [
-            a.jsxs("div", { className: "mm-about2-brand", children: [ a.jsx("span", { children: "Ming" }), "Ming" ] }),
+            a.jsx("div", { className: "mm-about2-icon", children: a.jsx("img", { src: "./medaccess_plum_final.png", alt: "MedAccess icon" }) }),
+            a.jsxs("div", { className: "mm-about2-brand", children: [ a.jsx("span", { children: "Med" }), "Access" ] }),
             a.jsxs("div", { className: "mm-about2-version-line", children: [
                 a.jsx("span", { className: "mm-about2-version", children: "v" + version }),
                 a.jsx("span", { className: "mm-about2-diag", children: platform + " · " + shell })
@@ -2422,7 +2417,7 @@ const AboutModal = ({onClose, openExternal}) => {
             a.jsx("div", { className: "mm-about2-group-title", children: group.title }),
             a.jsx("div", { className: "mm-about2-grid", children: group.actions.map(([label, hint, action, unread]) => a.jsxs("button", {
                 type: "button",
-                className: "mm-about2-btn" + (label === "Donate" ? " mm-about2-donate" : ""),
+                className: "mm-about2-btn",
                 onClick: action,
                 children: [
                     a.jsx("span", { className: "mm-about2-dot" }),
@@ -2438,7 +2433,6 @@ const AboutModal = ({onClose, openExternal}) => {
             "Your data stays on your device. ",
             a.jsx("button", { type: "button", className: "mm-about2-inline-btn", onClick: () => setView("privacy"), children: "What can leave it?" })
         ] }),
-        a.jsx("p", { className: "mm-about2-donate-note", children: "MingMing is free and stays free. If it has helped your study, you can support its development with a coffee." }),
         a.jsx("div", { className: "mm-about2-credit", children: "Made by GulRungKhan" }),
         notice && a.jsx("div", { className: "mm-about2-toast", role: "status", children: notice })
     ];
@@ -2469,27 +2463,16 @@ const AboutModal = ({onClose, openExternal}) => {
             className: "mm-about2-modal",
             role: "dialog",
             "aria-modal": "true",
-            "aria-label": "About MingMing",
+            "aria-label": "About MedAccess",
             children: view === "main" ? mainView : subView
         })
     });
 };
 
 const AppSidebar = s.memo(({currentMode: e, setGameMode: t, isOpen: r, onClose: n, onLogout: o}) => {
-    const p = "Dr. MingMing";
+    const p = "Dr. MedAccess";
     const g = "";
     const [c, d] = s.useState(false);
-    const TELEGRAM_URL = "https://t.me/mingming_khan";
-    const openTelegram = () => {
-        if (window.electronAPI && typeof window.electronAPI.openExternalUrl === "function") {
-            window.electronAPI.openExternalUrl(TELEGRAM_URL);
-        } else if (typeof window.getRuntime === "function" && window.getRuntime() && typeof window.getRuntime().openExternalUrl === "function") {
-            window.getRuntime().openExternalUrl(TELEGRAM_URL);
-        } else {
-            window.open(TELEGRAM_URL, "_blank", "noopener,noreferrer");
-        }
-        n();
-    };
     const openExternal = (url) => {
         if (window.electronAPI && typeof window.electronAPI.openExternalUrl === "function") {
             window.electronAPI.openExternalUrl(url);
@@ -2519,7 +2502,7 @@ const AppSidebar = s.memo(({currentMode: e, setGameMode: t, isOpen: r, onClose: 
             a.jsx("div", { className: "absolute inset-0 bg-black/50 mm-sidebar-backdrop", onClick: n, ref: bdRef, style: {opacity: 0} }),
             a.jsxs("div", { className: "mm-app-sidebar", ref: sbRef, style: {transform: "translateX(-100%)"}, role: "dialog", "aria-modal": "true", "aria-labelledby": "mm-sidebar-title", children: [
                 a.jsxs("div", { className: "p-5 pb-2 flex items-start gap-2", children: [
-                    a.jsxs("h2", { id: "mm-sidebar-title", className: "text-xl font-black tracking-tighter text-center flex items-center justify-center flex-1", style: { color: "var(--text-primary)" }, children: [a.jsx("span", { style: { color: "var(--accent-primary)" }, children: "Ming" }), "Ming", a.jsx("span", { className: "text-xs font-medium ml-1", style: { color: "var(--text-secondary)", opacity: 0.7 }, children: "v" + (window.__APP_VERSION__ || "dev") }) ] }),
+                    a.jsxs("h2", { id: "mm-sidebar-title", className: "text-xl font-black tracking-tighter text-center flex items-center justify-center flex-1", style: { color: "var(--text-primary)" }, children: [a.jsx("span", { style: { color: "var(--accent-primary)" }, children: "Med" }), "Access", a.jsx("span", { className: "text-xs font-medium ml-1", style: { color: "var(--text-secondary)", opacity: 0.7 }, children: "v" + (window.__APP_VERSION__ || "dev") }) ] }),
                     a.jsx("button", { type: "button", onClick: n, "aria-label": "Close menu", className: "mm-nav-item w-9 h-9 rounded-xl flex items-center justify-center shrink-0", style: { color: "var(--text-secondary)" }, children: a.jsx("svg", { width: "18", height: "18", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", children: a.jsx("path", { d: "M18 6 6 18M6 6l12 12" }) }) })
                 ] }),
                 a.jsx("nav", { className: "flex-1 px-4 py-3", children: a.jsxs("div", { className: "flex h-full flex-col space-y-1.5", children: [
@@ -2528,10 +2511,9 @@ const AppSidebar = s.memo(({currentMode: e, setGameMode: t, isOpen: r, onClose: 
                     ] })
                 ] }) }),
                 a.jsxs("div", { className: "mx-4 mb-2 mm-nav-group", children: [
-                    a.jsx("button", { onClick: () => { d(true); }, className: "mm-nav-item w-full px-4 py-2.5 rounded-xl text-[14px] font-medium text-left", style: { color: "var(--text-secondary)" }, children: "About App" }),
-                    a.jsx("button", { onClick: openTelegram, className: "mm-nav-item w-full px-4 py-2.5 rounded-xl text-[14px] font-medium text-left", style: { color: "var(--text-secondary)" }, children: "Join Telegram Group" })
+                    a.jsx("button", { onClick: () => { d(true); }, className: "mm-nav-item w-full px-4 py-2.5 rounded-xl text-[14px] font-medium text-left", style: { color: "var(--text-secondary)" }, children: "About App" })
                 ] }),
-                a.jsx("div", { className: "mm-app-sidebar-footer mt-auto p-4 text-center", children: a.jsxs("p", { className: "mm-app-sidebar-credit", children: [ "Created with \u2764\uFE0F by ", a.jsx("a", { href: "https://buymeacoffee.com/mingmingapp", target: "_blank", rel: "noopener noreferrer", onClick: e => { e.preventDefault(); openExternal("https://buymeacoffee.com/mingmingapp"); }, children: "GulRungKhan" }) ] }) })
+                a.jsx("div", { className: "mm-app-sidebar-footer mt-auto p-4 text-center", children: a.jsxs("p", { className: "mm-app-sidebar-credit", children: [ "Created with \u2764\uFE0F by GulRungKhan" ] }) })
             ] })
         ] }),
         c && a.jsx(AboutModal, { onClose: () => d(false), openExternal: openExternal })
@@ -2623,7 +2605,7 @@ const Va = () => null;
 
 // ---- Ga (AppContentRouter) ----
 const Ga = ({gameMode: e, setupMode: t, gameLogic: n, theme: o, onStartSetup: i, onStartSession: c, onSessionEnd: l, onLogout: u, setGameMode: m, setTheme: h, onVideoPlayerStateChange: g, profileInitialTab: y, onChromeHiddenChange: chromeHiddenCb}) => {
-    const w = { username: "Dr. MingMing" };
+    const w = { username: "Dr. MedAccess" };
     // Quick Resume handoff: Home picks a target, then the destination screen
     // consumes it once (session resume or last article).
     const [quickResume, setQuickResume] = s.useState(null);

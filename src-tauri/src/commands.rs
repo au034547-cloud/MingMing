@@ -373,7 +373,7 @@ pub async fn cleanup_import_temp(max_age_secs: u64) -> Result<(), String> {
 
 // ---------------------------------------------------------------------------
 // User-imported content fonts. No font binaries ship with the app; users
-// supply their own files. Bytes are written under <app-data>/MingMing/fonts/
+// supply their own files. Bytes are written under <app-data>/MedAccess/fonts/
 // with sanitized ids/names. Renderer reads them back raw and turns them into
 // blob URLs for @font-face.
 // ---------------------------------------------------------------------------
@@ -666,7 +666,7 @@ pub async fn open_external_url(url: String, app: tauri::AppHandle) -> Result<Val
 
 #[tauri::command]
 pub async fn get_app_data_path() -> Result<Value, String> {
-    // Match Electron's app.getPath('userData') which returns %APPDATA%/MingMing.
+    // Match Electron's app.getPath('userData') which returns %APPDATA%/MedAccess.
     // On Android this resolves to the app's external files directory.
     Ok(json!(app_files_dir().to_string_lossy()))
 }

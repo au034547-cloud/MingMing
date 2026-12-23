@@ -2,7 +2,7 @@
 
 ## Our Pledge
 
-We want MingMing to be a welcoming project for everyone.
+We want MedAccess to be a welcoming project for everyone.
 
 ## Expected behavior
 
@@ -20,7 +20,7 @@ kind, and deliberately disruptive or bad-faith conduct are not tolerated.
 ## Scope
 
 This applies in the repository (issues, PRs, discussions) and in the project's
-community spaces, such as the Telegram group.
+community spaces.
 
 ## Reporting and enforcement
 

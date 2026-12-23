@@ -19,8 +19,8 @@ Simpler to implement but bypasses Tauri's lifecycle and IPC. Tauri Plugin API is
 
 ### 1. `FileSystemPlugin.kt` — Kotlin plugin class
 
-**Location:** `src-tauri/gen/android/app/src/main/java/com/mingming/app/plugins/FileSystemPlugin.kt`  
-**Package:** `com.mingming.app.plugins`
+**Location:** `src-tauri/gen/android/app/src/main/java/com/amanullah/medaccess/plugins/FileSystemPlugin.kt`  
+**Package:** `com.amanullah.medaccess.plugins`
 
 ```kotlin
 @TauriPlugin
@@ -169,7 +169,7 @@ No changes needed:
 - `:tauri-android` dependency already provides `app.tauri.plugin.*` API classes
 - Plugin class autodiscovered at compile time in `app` module
 - No new Gradle dependencies
-- ProGuard: may need `-keep class com.mingming.app.plugins.** { *; }` in proguard rules if obfuscation strips the plugin
+- ProGuard: may need `-keep class com.amanullah.medaccess.plugins.** { *; }` in proguard rules if obfuscation strips the plugin
 
 ## Resource Object Format
 

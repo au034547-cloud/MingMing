@@ -7,19 +7,19 @@
   text-align:center !important;
 }
 .mm-greeting-name {
-  background:linear-gradient(135deg, var(--accent-primary), #FFB74D);
+  background:linear-gradient(135deg, var(--accent-primary), var(--accent-primary-hover));
   -webkit-background-clip:text;
   -webkit-text-fill-color:transparent;
   background-clip:text;
-  filter:drop-shadow(0 0 20px rgba(255, 154, 60, 0.25));
+  filter:drop-shadow(0 0 20px color-mix(in srgb, var(--accent-primary) 25%, transparent));
   animation:mm-name-glow 2s ease-in-out infinite alternate;
 }
 @keyframes mm-name-glow {
   from {
-    filter:drop-shadow(0 0 16px rgba(255, 154, 60, 0.2));
+    filter:drop-shadow(0 0 16px color-mix(in srgb, var(--accent-primary) 20%, transparent));
   }
   to {
-    filter:drop-shadow(0 0 28px rgba(255, 154, 60, 0.4));
+    filter:drop-shadow(0 0 28px color-mix(in srgb, var(--accent-primary) 40%, transparent));
   }
 }
 /*Greeting wrapper - stays at top, takes minimal space*/

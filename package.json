@@ -1,8 +1,8 @@
 {
   "name": "mingming",
   "version": "0.15.3",
-  "author": "Dr. MingMing",
-  "description": "MingMing - Free medical resources app",
+  "author": "Dr Aman Ullah",
+  "description": "MedAccess - Free medical resources app",
   "scripts": {
     "dev": "vite --host",
     "start": "vite --host",

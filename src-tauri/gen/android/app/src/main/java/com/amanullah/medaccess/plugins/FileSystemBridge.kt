@@ -1,4 +1,4 @@
-package com.mingming.app.plugins
+package com.amanullah.medaccess.plugins
 
 import android.app.Activity
 import android.util.Base64
@@ -39,7 +39,7 @@ class FileSystemBridge(private val activity: Activity) {
         // Backward compat: check old internal location
         val internalBase = getInternalDir()
         if (internalBase != null) {
-            val internal = File(internalBase, "MingMing/$DB_DIR")
+            val internal = File(internalBase, "MedAccess/$DB_DIR")
             if (internal.exists()) return internal
         }
         // Default: create in external so import lands at the expected path

@@ -197,7 +197,7 @@ The setting is never captured once. The question-bank tab re-reads it every 2 s 
 - One host, `eutils.ncbi.nlm.nih.gov`; one base path, `/entrez/eutils/`; three fixed scripts (`esearch.fcgi`, `esummary.fcgi`, `efetch.fcgi`) and two databases (`pubmed`, `pmc`). Redirects are not followed.
 - The model supplies data values only. Declarations contain no host, URL, database id, path, file name or SQL; `host`, `url`, `db_id`, `path` and `sql` arguments are rejected before any invoke.
 - Every call is `invoke("ncbi_request", { req: { op, ...data } })` for the one fixed command.
-- Identity parameters are fixed: `tool=mingming`, a project contact email, and the User-Agent `MingMing/<version> (+<repo URL>)`. v1 sends no API key.
+- Identity parameters are fixed: `tool=MedAccess`, the project contact email `au034547@gmail.com`, and the User-Agent `MedAccess/<version> (+<repo URL>)`. v1 sends no API key.
 - The only caller-derived values are the search term or PMIDs/PMCIDs. Libraries, files, notes, chat history and the Gemini key are never sent.
 
 ### Transport operations

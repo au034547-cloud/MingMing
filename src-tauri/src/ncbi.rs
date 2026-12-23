@@ -37,9 +37,9 @@ use tokio::sync::Mutex as AsyncMutex;
 const NCBI_BASE_URL: &str = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/";
 const NCBI_BASE_PATH: &str = "/entrez/eutils/";
 /// E-utilities asks every client to identify itself.
-const NCBI_TOOL: &str = "mingming";
-const NCBI_EMAIL: &str = "gulrungkhan@mingming.app";
-const REPO_URL: &str = "https://github.com/Grung-khan/MingMing";
+const NCBI_TOOL: &str = "MedAccess";
+const NCBI_EMAIL: &str = "au034547@gmail.com";
+const REPO_URL: &str = "https://github.com/au034547-cloud/MingMing";
 
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(5);
 const REQUEST_TIMEOUT: Duration = Duration::from_secs(15);
@@ -387,7 +387,7 @@ impl NcbiState {
             // Host confinement: a redirect must never reach another host.
             .redirect(reqwest::redirect::Policy::none())
             .user_agent(format!(
-                "MingMing/{} (+{REPO_URL})",
+                "MedAccess/{} (+{REPO_URL})",
                 env!("CARGO_PKG_VERSION")
             ))
             .build()
@@ -569,7 +569,7 @@ mod tests {
         assert_eq!(query(&url, "retmax").as_deref(), Some("5"));
         assert_eq!(query(&url, "retmode").as_deref(), Some("json"));
         assert_eq!(query(&url, "sort").as_deref(), Some("relevance"));
-        assert_eq!(query(&url, "tool").as_deref(), Some("mingming"));
+        assert_eq!(query(&url, "tool").as_deref(), Some("MedAccess"));
         assert_eq!(query(&url, "email").as_deref(), Some(NCBI_EMAIL));
     }
 
@@ -610,7 +610,7 @@ mod tests {
             assert_eq!(url.host_str(), Some("eutils.ncbi.nlm.nih.gov"));
             assert_eq!(url.path(), format!("/entrez/eutils/{script}"));
             assert_eq!(query(&url, "db").as_deref(), Some(db));
-            assert_eq!(query(&url, "tool").as_deref(), Some("mingming"));
+            assert_eq!(query(&url, "tool").as_deref(), Some("MedAccess"));
             assert_eq!(query(&url, "email").as_deref(), Some(NCBI_EMAIL));
         }
     }

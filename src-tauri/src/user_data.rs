@@ -29,11 +29,11 @@ fn candidate_dirs() -> Vec<PathBuf> {
     #[cfg(target_os = "android")]
     {
         let mut v = vec![
-            PathBuf::from("/storage/emulated/0/Android/data/com.mingming.app/files/user-data"),
-            PathBuf::from("/sdcard/Android/data/com.mingming.app/files/user-data"),
+            PathBuf::from("/storage/emulated/0/Android/data/com.amanullah.medaccess/files/user-data"),
+            PathBuf::from("/sdcard/Android/data/com.amanullah.medaccess/files/user-data"),
         ];
         if let Some(home) = dirs::home_dir() {
-            v.push(home.join("Android/data/com.mingming.app/files/user-data"));
+            v.push(home.join("Android/data/com.amanullah.medaccess/files/user-data"));
         }
         v
     }
@@ -48,7 +48,7 @@ fn internal_dir() -> PathBuf {
     dirs::data_dir()
         .or_else(dirs::data_local_dir)
         .unwrap_or_else(|| PathBuf::from("."))
-        .join("MingMing")
+        .join("MedAccess")
         .join("user-data")
 }
 

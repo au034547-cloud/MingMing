@@ -1,6 +1,6 @@
-# Contributing to MingMing
+# Contributing to MedAccess
 
-Thanks for your interest in improving MingMing. The project is licensed under
+Thanks for your interest in improving MedAccess. The project is licensed under
 the [GNU AGPL v3.0](LICENSE); by contributing you agree that your changes are
 released under the same license.
 
@@ -20,8 +20,8 @@ released under the same license.
 
 - Read the [README](README.md) for build requirements and the dev commands.
 - For user-facing questions (installing, importing databases, using the app),
-  use the [releases repo](https://github.com/Grung-khan/MingMing-releases) or the
-  [Telegram community](https://t.me/mingming_khan) instead of the issue tracker.
+  use the [releases repo](https://github.com/Grung-khan/MingMing-releases) instead
+  of the issue tracker.
 - Never commit content databases, signing keys or API keys. `public/local-databases/`
   is gitignored on purpose.
 

@@ -587,7 +587,7 @@ pub fn synthetic_manifest(spec: &SyntheticManifest<'_>) -> Value {
         "displayName": spec.display_name,
         "type": spec.resource_type,
         // The one attribution field: the app made this resource.
-        "publisher": "MingMing",
+        "publisher": "MedAccess",
         "adapter": spec.adapter,
         "version": spec.version,
         "packagedAt": spec.packaged_at,

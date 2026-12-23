@@ -47,7 +47,7 @@ User copies a folder directly into `local-databases/` on disk.
 |----------|------|
 | Linux | `~/.local/share/MingMing/local-databases/` |
 | Windows | `%APPDATA%/MingMing/local-databases/` |
-| Android (Tauri) | `/storage/emulated/0/Android/data/com.mingming.app/files/local-databases/` |
+| Android (Tauri) | `/storage/emulated/0/Android/data/com.amanullah.medaccess/files/local-databases/` |
 
 ---
 

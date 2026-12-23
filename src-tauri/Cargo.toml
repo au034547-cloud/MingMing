@@ -1,9 +1,9 @@
 [package]
 name = "mingming"
 version = "0.15.3"
-description = "MingMing - Free medical resources app"
+description = "MedAccess - Free medical resources app"
 license = "AGPL-3.0-or-later"
-authors = ["GulRungKhan <gulrungkhan@mingming.app>"]
+authors = ["Dr Aman Ullah"]
 edition = "2021"
 
 [lib]

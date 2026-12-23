@@ -1,4 +1,4 @@
-package com.mingming.app
+package com.amanullah.medaccess
 
 import android.os.Build
 import android.os.Bundle
@@ -7,7 +7,7 @@ import android.webkit.WebView
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.OnBackPressedCallback
 import androidx.core.view.WindowCompat
-import com.mingming.app.plugins.FileSystemBridge
+import com.amanullah.medaccess.plugins.FileSystemBridge
 
 class MainActivity : TauriActivity() {
   private var webView: WebView? = null

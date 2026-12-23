@@ -114,41 +114,41 @@ function assertArtifactsAreFresh() {
 }
 
 // --- 1. Tauri Windows EXE ---
-const tauriWinSrc = path.join(ROOT, 'src-tauri', 'target', 'x86_64-pc-windows-msvc', 'release', 'bundle', 'nsis', `MingMing_${version}_x64-setup.exe`);
-const tauriWin = stageArtifact(tauriWinSrc, `MingMing_${version}_x64-setup.exe`);
+const tauriWinSrc = path.join(ROOT, 'src-tauri', 'target', 'x86_64-pc-windows-msvc', 'release', 'bundle', 'nsis', `MedAccess_${version}_x64-setup.exe`);
+const tauriWin = stageArtifact(tauriWinSrc, `MedAccess_${version}_x64-setup.exe`);
 
 // --- 2. Tauri Android APK ---
 const tauriApkSrc = path.join(ROOT, 'src-tauri', 'gen', 'android', 'app', 'build', 'outputs', 'apk', 'universal', 'release', 'app-universal-release.apk');
-const tauriApk = stageArtifact(tauriApkSrc, `MingMing-${version}.apk`);
+const tauriApk = stageArtifact(tauriApkSrc, `MedAccess-${version}.apk`);
 
 // --- 3. Linux DEB ---
-const tauriDebSrc = path.join(ROOT, 'src-tauri', 'target', 'release', 'bundle', 'deb', `MingMing_${version}_amd64.deb`);
-const tauriDeb = stageArtifact(tauriDebSrc, `MingMing_${version}_amd64.deb`);
+const tauriDebSrc = path.join(ROOT, 'src-tauri', 'target', 'release', 'bundle', 'deb', `MedAccess_${version}_amd64.deb`);
+const tauriDeb = stageArtifact(tauriDebSrc, `MedAccess_${version}_amd64.deb`);
 
 // --- 4. Linux RPM ---
-const tauriRpmSrc = path.join(ROOT, 'src-tauri', 'target', 'release', 'bundle', 'rpm', `MingMing-${version}-1.x86_64.rpm`);
-const tauriRpm = stageArtifact(tauriRpmSrc, `MingMing-${version}-1.x86_64.rpm`);
+const tauriRpmSrc = path.join(ROOT, 'src-tauri', 'target', 'release', 'bundle', 'rpm', `MedAccess-${version}-1.x86_64.rpm`);
+const tauriRpm = stageArtifact(tauriRpmSrc, `MedAccess-${version}-1.x86_64.rpm`);
 
 // --- 5. Linux DEB (arm64) ---
 // Built by the linux-arm64 job and downloaded into the aarch64 target dir.
-const tauriDebArmSrc = path.join(ROOT, 'src-tauri', 'target', 'aarch64-unknown-linux-gnu', 'release', 'bundle', 'deb', `MingMing_${version}_arm64.deb`);
-const tauriDebArm = stageArtifact(tauriDebArmSrc, `MingMing_${version}_arm64.deb`);
+const tauriDebArmSrc = path.join(ROOT, 'src-tauri', 'target', 'aarch64-unknown-linux-gnu', 'release', 'bundle', 'deb', `MedAccess_${version}_arm64.deb`);
+const tauriDebArm = stageArtifact(tauriDebArmSrc, `MedAccess_${version}_arm64.deb`);
 
 // --- 6. Linux RPM (arm64) ---
-const tauriRpmArmSrc = path.join(ROOT, 'src-tauri', 'target', 'aarch64-unknown-linux-gnu', 'release', 'bundle', 'rpm', `MingMing-${version}-1.aarch64.rpm`);
-const tauriRpmArm = stageArtifact(tauriRpmArmSrc, `MingMing-${version}-1.aarch64.rpm`);
+const tauriRpmArmSrc = path.join(ROOT, 'src-tauri', 'target', 'aarch64-unknown-linux-gnu', 'release', 'bundle', 'rpm', `MedAccess-${version}-1.aarch64.rpm`);
+const tauriRpmArm = stageArtifact(tauriRpmArmSrc, `MedAccess-${version}-1.aarch64.rpm`);
 
 // --- Check we have at least something ---
 const artifacts = [tauriWin, tauriApk, tauriDeb, tauriRpm, tauriDebArm, tauriRpmArm].filter(Boolean);
 if (artifacts.length === 0) {
   console.error('No build artifacts found.');
   console.error('Expected:');
-  console.error(`  Windows: src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/MingMing_${version}_x64-setup.exe`);
+  console.error(`  Windows: src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/MedAccess_${version}_x64-setup.exe`);
   console.error(`  Android: src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release.apk`);
-  console.error(`  Linux DEB: src-tauri/target/release/bundle/deb/MingMing_${version}_amd64.deb`);
-  console.error(`  Linux RPM: src-tauri/target/release/bundle/rpm/MingMing-${version}-1.x86_64.rpm`);
-  console.error(`  Linux DEB (arm64, optional): src-tauri/target/aarch64-unknown-linux-gnu/release/bundle/deb/MingMing_${version}_arm64.deb`);
-  console.error(`  Linux RPM (arm64, optional): src-tauri/target/aarch64-unknown-linux-gnu/release/bundle/rpm/MingMing-${version}-1.aarch64.rpm`);
+  console.error(`  Linux DEB: src-tauri/target/release/bundle/deb/MedAccess_${version}_amd64.deb`);
+  console.error(`  Linux RPM: src-tauri/target/release/bundle/rpm/MedAccess-${version}-1.x86_64.rpm`);
+  console.error(`  Linux DEB (arm64, optional): src-tauri/target/aarch64-unknown-linux-gnu/release/bundle/deb/MedAccess_${version}_arm64.deb`);
+  console.error(`  Linux RPM (arm64, optional): src-tauri/target/aarch64-unknown-linux-gnu/release/bundle/rpm/MedAccess-${version}-1.aarch64.rpm`);
   process.exit(1);
 }
 
@@ -178,14 +178,14 @@ function changelogSection(ver) {
       `## \\[${ver.replace(/\./g, '\\.')}\\][^\\n]*\\n([\\s\\S]*?)(?=\\n## \\[|$)`
     );
     const m = txt.match(re);
-    return m ? `MingMing v${ver}\n\n${m[1].trim()}\n` : null;
+    return m ? `MedAccess v${ver}\n\n${m[1].trim()}\n` : null;
   } catch (_) {
     return null;
   }
 }
 
 // --- Create GitHub Release ---
-const title = `MingMing ${tag}`;
+const title = `MedAccess ${tag}`;
 const notes = changelogSection(version) || `Release ${tag}`;
 const notesPath = path.join(distDir, `release-notes-${tag}.md`);
 fs.writeFileSync(notesPath, notes);

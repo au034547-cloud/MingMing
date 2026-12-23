@@ -219,7 +219,7 @@ fn models_json(model_id: i64, deck_id: i64, mod_time: i64) -> String {
     };
     let value = json!({
         "id": model_id,
-        "name": "MingMing Basic",
+        "name": "MedAccess Basic",
         "type": 0,
         "mod": mod_time,
         "usn": -1,
@@ -367,7 +367,7 @@ fn unique_temp_path() -> std::io::Result<std::path::PathBuf> {
             .as_nanos();
         let seq = TEMP_SEQ.fetch_add(1, Ordering::Relaxed);
         let path = dir.join(format!(
-            "mingming-anki-{}-{}-{}.anki",
+            "medaccess-anki-{}-{}-{}.anki",
             std::process::id(),
             nanos,
             seq

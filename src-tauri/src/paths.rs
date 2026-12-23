@@ -15,14 +15,14 @@ pub fn local_databases_dir() -> PathBuf {
     // 1. Internal storage (Rust import_database_zip stores here)
     let primary = dirs::data_dir()
         .unwrap_or_else(|| std::path::PathBuf::from("."))
-        .join("MingMing")
+        .join("MedAccess")
         .join("local-databases");
     if primary.exists() {
         return primary;
     }
     // 2. Also check data_local_dir (some Android versions differ)
     if let Some(local) = dirs::data_local_dir() {
-        let local_path = local.join("MingMing").join("local-databases");
+        let local_path = local.join("MedAccess").join("local-databases");
         if local_path.exists() {
             return local_path;
         }
@@ -31,8 +31,8 @@ pub fn local_databases_dir() -> PathBuf {
     #[cfg(target_os = "android")]
     {
         let candidates = [
-            "/storage/emulated/0/Android/data/com.mingming.app/files/local-databases",
-            "/sdcard/Android/data/com.mingming.app/files/local-databases",
+            "/storage/emulated/0/Android/data/com.amanullah.medaccess/files/local-databases",
+            "/sdcard/Android/data/com.amanullah.medaccess/files/local-databases",
         ];
         for c in &candidates {
             let p = std::path::PathBuf::from(c);
@@ -41,14 +41,14 @@ pub fn local_databases_dir() -> PathBuf {
             }
         }
         if let Some(home) = dirs::home_dir() {
-            let ext = home.join("Android/data/com.mingming.app/files/local-databases");
+            let ext = home.join("Android/data/com.amanullah.medaccess/files/local-databases");
             if ext.exists() {
                 return ext;
             }
         }
         // Default: create external (dirs::data_dir() returns .local/share on Android — wrong)
         let external = std::path::PathBuf::from(
-            "/storage/emulated/0/Android/data/com.mingming.app/files/local-databases",
+            "/storage/emulated/0/Android/data/com.amanullah.medaccess/files/local-databases",
         );
         let _ = std::fs::create_dir_all(&external);
         return external;
@@ -66,7 +66,7 @@ pub fn local_databases_dir() -> PathBuf {
 pub fn app_files_dir() -> PathBuf {
     #[cfg(target_os = "android")]
     {
-        let ext = PathBuf::from("/storage/emulated/0/Android/data/com.mingming.app/files");
+        let ext = PathBuf::from("/storage/emulated/0/Android/data/com.amanullah.medaccess/files");
         let _ = std::fs::create_dir_all(&ext);
         return ext;
     }
@@ -74,7 +74,7 @@ pub fn app_files_dir() -> PathBuf {
     {
         dirs::data_dir()
             .unwrap_or_else(|| PathBuf::from("."))
-            .join("MingMing")
+            .join("MedAccess")
     }
 }
 
@@ -93,7 +93,7 @@ mod tests {
     #[test]
     fn local_databases_dir_ends_with_the_shared_suffix() {
         let p = local_databases_dir();
-        assert!(p.ends_with("MingMing/local-databases"), "{}", p.display());
+        assert!(p.ends_with("MedAccess/local-databases"), "{}", p.display());
     }
 
     #[test]

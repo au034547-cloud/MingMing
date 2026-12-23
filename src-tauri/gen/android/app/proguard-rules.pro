@@ -21,4 +21,4 @@
 #-renamesourcefileattribute SourceFile
 
 # FileSystemPlugin is loaded reflectively via PluginManager.load()
--keep class com.mingming.app.plugins.** { *; }
+-keep class com.amanullah.medaccess.plugins.** { *; }

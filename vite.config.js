@@ -138,7 +138,7 @@ function serveStatic(req, res, next) {
   // OS data dir is a faithful mirror of what the packaged app reads.
   const fileMatch = urlPath.match(/^\/local-databases\/([^/]+)\/(.+)$/);
   if (fileMatch) {
-    const fileDir = path.join(os.homedir(), '.local', 'share', 'MingMing', 'local-databases', fileMatch[1]);
+    const fileDir = path.join(os.homedir(), '.local', 'share', 'MedAccess', 'local-databases', fileMatch[1]);
     const filePath = path.join(fileDir, fileMatch[2]);
     let data = null;
     try { data = fs.readFileSync(filePath); } catch {}

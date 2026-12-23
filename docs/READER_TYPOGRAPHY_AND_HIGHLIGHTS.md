@@ -140,7 +140,7 @@ the article reader, Lexi and the quiz screens.
 - Native font bytes live under the app data directory in `fonts/<id>/<file>`
   (`~/.local/share/MingMing` on Linux, `%APPDATA%\MingMing` on Windows). On
   Android that directory is the app's external files directory
-  (`/storage/emulated/0/Android/data/com.mingming.app/files/fonts`), resolved by
+  (`/storage/emulated/0/Android/data/com.amanullah.medaccess/files/fonts`), resolved by
   `get_app_files_dir()` in `src-tauri/src/commands.rs` — never `dirs::data_dir()`,
   which is not writable there.
 

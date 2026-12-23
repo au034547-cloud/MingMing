@@ -544,7 +544,7 @@ body.mm-split-dragging * {
 /* ---- Article-style tables inside question/explanation content ----
    Mirrors the reader's table treatment (DatabaseReaderAdapter.css): a
    rounded, single-bordered frame, a shaded header row, zebra body rows and
-   no full grid, with the app accent (orange) on the header rule, the first
+   no full grid, with the app accent on the header rule, the first
    column and the row hover tint. Shared by the NBME and Mingming skins. */
 .nbme-quiz .nbme-question-content,
 .nbme-quiz .nbme-explanation-content {
@@ -834,7 +834,7 @@ body.mm-split-dragging * {
 }
 
 /* ---- Content bold + content links (one rule for every content surface) ---
-   Bold inside rendered content is the MingMing content orange on every skin:
+   Bold inside rendered content uses the shared content accent on every skin:
    NBME, Mingming and Amboss explanations (including the AMBOSS `.prose`
    wrapper). Question stems and answer choices keep their own colours, and
    highlighted text / table headers keep theirs. The token lives in
@@ -853,7 +853,7 @@ html .explanation-content strong,
 html .explanation-content b,
 html .mm-html-table-body strong,
 html .mm-html-table-body b {
-  color:var(--content-bold, #a6530d) !important;
+  color:var(--content-bold, #5B2A6E) !important;
 }
 html .nbme-quiz.mm-content .nbme-explanation-content mark[data-highlight] strong,
 html .nbme-quiz.mm-content .nbme-explanation-content mark[data-highlight] b,

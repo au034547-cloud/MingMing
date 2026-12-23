@@ -390,7 +390,7 @@ const ki = DialogDescription;
 const Ai = dataExportService;
 
 // Stubs for symbols in deleted ranges not available in new modules
-const ks = () => ({ user: { id: "offline-user", username: "Dr. MingMing", email: "" }, token: null, login: async () => {}, logout: () => {}, loading: false, isPremium: () => false }); // useAuth offline stub
+const ks = () => ({ user: { id: "offline-user", username: "Dr. MedAccess", email: "" }, token: null, login: async () => {}, logout: () => {}, loading: false, isPremium: () => false }); // useAuth offline stub
 
 const En = ARTICLE_DATABASES; // article databases array
 

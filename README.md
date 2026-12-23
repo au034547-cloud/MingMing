@@ -1,15 +1,13 @@
-# MingMing
+# MedAccess
 
 Your all-in-one study companion for medical exam preparation.
 
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/mingmingapp)
-
-MingMing is an offline-first medical study app for question banks, libraries and
+MedAccess is an offline-first medical study app for question banks, libraries and
 flashcards. It ships no content of its own — you import your own SQLite databases.
 
 This repository is the **source code**. Downloads, user documentation, release
 notes and database schema docs live in
-**[MingMing-releases](https://github.com/Grung-khan/MingMing-releases)**:
+**[MedAccess releases](https://github.com/Grung-khan/MingMing-releases)**:
 
 - [Latest releases](https://github.com/Grung-khan/MingMing-releases/releases)
 - [User guide](https://github.com/Grung-khan/MingMing-releases#readme)
@@ -18,7 +16,7 @@ notes and database schema docs live in
 
 ## Contents
 
-- [Using MingMing](#using-mingming)
+- [Using MedAccess](#using-medaccess)
 - [Requirements](#requirements)
 - [Getting started](#getting-started)
 - [Building](#building)
@@ -27,7 +25,7 @@ notes and database schema docs live in
 - [Releasing](#releasing)
 - [License](#license)
 
-## Using MingMing
+## Using MedAccess
 
 1. Install a release for Windows, Linux or Android, or open the PWA. The
    download table is in the releases repo.
@@ -97,8 +95,8 @@ npm run tauri:dev  # desktop app with devtools
   there appear in the app. Databases imported through the UI are stored in
   browser storage (OPFS, with an IndexedDB fallback).
 - `npm run tauri:dev` runs the **native app**. It reads the OS app-data directory:
-  `~/.local/share/MingMing/local-databases/` on Linux,
-  `%APPDATA%\MingMing\local-databases\` on Windows, or the app's external files
+  `~/.local/share/MedAccess/local-databases/` on Linux,
+  `%APPDATA%\MedAccess\local-databases\` on Windows, or the app's external files
   directory on Android. `public/local-databases/` is not used by the native build.
 
 `npm run dev` is the fastest way to test UI changes. Use `npm run tauri:dev` when
@@ -144,7 +142,7 @@ runtime behaviour, drive the app (`npm run dev` or `npm run tauri:dev`).
 
 Releases are built and published by `.github/workflows/release.yml` when a `v*`
 tag is pushed (or via `workflow_dispatch`), and are published to
-**[MingMing-releases](https://github.com/Grung-khan/MingMing-releases)**:
+**[MedAccess releases](https://github.com/Grung-khan/MingMing-releases)**:
 
 ```bash
 npm run version:bump:patch
@@ -158,15 +156,15 @@ git push origin master vX.Y.Z
 
 [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0).
 
-MingMing is an independent study tool. It is **not affiliated with, endorsed
+MedAccess is an independent study tool. It is **not affiliated with, endorsed
 by, or sponsored by** any publisher, exam board, or educational institution
 (including, but not limited to, NBME, AMBOSS, UWorld, UpToDate, Lexicomp,
 AccessMedicine, or VisualDx). Product and company names are used only to
 describe the interface style a screen resembles, or as internal function and
 component names in the code. They do not indicate compatibility with any
-publisher's database: MingMing defines its own schema, and user-supplied
+publisher's database: MedAccess defines its own schema, and user-supplied
 resources must follow it. Names may be changed if a rights holder requires it.
-MingMing ships no content of its own; question banks, libraries and flashcard
+MedAccess ships no content of its own; question banks, libraries and flashcard
 decks are supplied by the user, who is responsible for ensuring they have the
 right to use them.
 

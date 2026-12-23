@@ -22,10 +22,10 @@ val signingProps = Properties().apply {
 
 android {
     compileSdk = 35
-    namespace = "com.mingming.app"
+    namespace = "com.amanullah.medaccess"
     defaultConfig {
         manifestPlaceholders["usesCleartextTraffic"] = "false"
-        applicationId = "com.mingming.app"
+        applicationId = "com.amanullah.medaccess"
         minSdk = 24
         targetSdk = 35
         versionCode = tauriProperties.getProperty("tauri.android.versionCode", "1").toInt()

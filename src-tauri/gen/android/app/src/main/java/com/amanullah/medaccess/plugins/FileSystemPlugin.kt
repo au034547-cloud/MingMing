@@ -1,4 +1,4 @@
-package com.mingming.app.plugins
+package com.amanullah.medaccess.plugins
 
 import android.app.Activity
 import android.util.Base64

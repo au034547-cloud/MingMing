@@ -21,7 +21,8 @@ function contentBlock(css) {
 
 test('content emphasis and link tokens live in one place', () => {
   const css = readAsset('mm-ui-legacy.css');
-  assert.match(css, /--content-bold:\s*#a6530d;/, 'the content bold colour is the fixed MingMing orange');
+  assert.match(css, /--content-bold:\s*#5B2A6E;/, 'the content bold colour is the MedAccess plum');
+  assert.match(css, /--content-bold:\s*#E8C4F0;/, 'dark themes flip the content bold colour to lavender');
   assert.match(css, /--content-link:\s*#1a56db;/, 'the light-theme link blue must be the default');
   assert.match(css, /--content-link-hover:\s*#1e40af;/);
   const dark = css.slice(css.indexOf(":root[data-theme='dark']"));
@@ -41,7 +42,7 @@ test('content bold applies to every rendered content surface except stems and an
   }
   assert.ok(!/question-content strong/.test(block), 'question stems are out of scope');
   assert.ok(!/answer-content strong/.test(block), 'answer choices are out of scope');
-  assert.match(block, /color:var\(--content-bold, #a6530d\) !important;/);
+  assert.match(block, /color:var\(--content-bold, #5B2A6E\) !important;/);
   assert.match(block, /color:inherit !important;/, 'highlighted text and table headers keep their own colour');
 });
 

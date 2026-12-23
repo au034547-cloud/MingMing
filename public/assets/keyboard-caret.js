@@ -98,7 +98,7 @@ let restoreGeneration = 0;
 // Distinct, readable colours for the optional multicolor blink. The first is
 // always the shared bold-text token, so the default caret still matches text.
 const CARET_COLORS = [
-    "var(--content-bold, #a6530d)",
+    "var(--content-bold, #5B2A6E)",
     "#0d9488",
     "#2563eb",
     "#7c3aed",
@@ -794,7 +794,7 @@ function ensureCaretEl() {
     style.width = "2px";
     style.minWidth = "2px";
     style.borderRadius = "1px";
-    style.backgroundColor = "var(--content-bold, #a6530d)";
+    style.backgroundColor = "var(--content-bold, #5B2A6E)";
     style.boxShadow = "none";
     style.pointerEvents = "none";
     // The session/reader UI is a full-screen portal at z-9998/9999, so the

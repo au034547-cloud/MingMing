@@ -57,7 +57,6 @@ const homeCards = [ {
 } ];
 
 const HomeScreen = React.memo(({onStartSetup: onStartSetup, onQuickResume: onQuickResume}) => {
-    const displayName = localStorage.getItem("MM_username") || "Dr. MedAccess";
     const handleCardClick = (pageId) => {
         onStartSetup(pageId);
     };
@@ -121,12 +120,7 @@ const HomeScreen = React.memo(({onStartSetup: onStartSetup, onQuickResume: onQui
             className: "mm-greeting-wrap text-center mb-3 sm:mb-4 md:mb-6 relative z-10 w-full max-w-4xl px-2",
             children: jsxRuntime.jsx("h1", {
                 className: "mm-greeting text-xl sm:text-2xl md:text-3xl lg:text-5xl mb-2 sm:mb-3 text-[var(--text-primary)]",
-                children: [ jsxRuntime.jsx("span", {
-                    children: "Good Day, "
-                }), jsxRuntime.jsx("span", {
-                    className: "mm-greeting-name break-all sm:break-words",
-                    children: displayName
-                }) ]
+                children: "Good Day, Future Doctor"
             })
         }), jsxRuntime.jsx("div", {
             className: "home-card-grid w-full max-w-6xl grid gap-3 sm:gap-4 md:gap-5 lg:gap-6 animate-scale-in relative z-10 px-1 sm:px-2 md:px-4",

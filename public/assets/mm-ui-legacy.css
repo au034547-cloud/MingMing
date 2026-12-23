@@ -867,6 +867,11 @@ body.mm-lexi-active [class*="safe-header"][class*="fixed"][class*="top-0"] {
 .mm-app-sidebar-footer {
   border-top:1px solid color-mix(in srgb,var(--border-color) 50%,transparent);
 }
+.mm-app-sidebar-credit-sub {
+  font-size:0.8rem;
+  opacity:0.8;
+  margin-top:2px;
+}
 /*index.html safety net forces nav->--bg-primary; drawer nav must match panel --nav-bg*/
 .mm-app-sidebar nav {
   background-color:var(--nav-bg) !important;

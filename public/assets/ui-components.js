@@ -2513,7 +2513,7 @@ const AppSidebar = s.memo(({currentMode: e, setGameMode: t, isOpen: r, onClose: 
                 a.jsxs("div", { className: "mx-4 mb-2 mm-nav-group", children: [
                     a.jsx("button", { onClick: () => { d(true); }, className: "mm-nav-item w-full px-4 py-2.5 rounded-xl text-[14px] font-medium text-left", style: { color: "var(--text-secondary)" }, children: "About App" })
                 ] }),
-                a.jsx("div", { className: "mm-app-sidebar-footer mt-auto p-4 text-center", children: a.jsxs("p", { className: "mm-app-sidebar-credit", children: [ "Created with \u2764\uFE0F by GulRungKhan" ] }) })
+                a.jsx("div", { className: "mm-app-sidebar-footer mt-auto p-4 text-center", children: a.jsxs("div", { className: "mm-app-sidebar-credit", children: [ a.jsx("p", { children: "Created with \u2764 by Dr Aman Ullah" }), a.jsx("p", { className: "mm-app-sidebar-credit-sub", children: "Based on MingMing by GulRungKhan" }) ] }) })
             ] })
         ] }),
         c && a.jsx(AboutModal, { onClose: () => d(false), openExternal: openExternal })
